@@ -9,7 +9,7 @@ description = "How to become a Linebender contributor or organization member and
 
 **Member.** You become a member when you accept an invitation from an admin of the [Linebender GitHub organization](https://github.com/linebender). This usually follows a conversation on [Linebender Zulip](https://xi.zulipchat.com/). Members can submit a pull request to list themselves in [People of Linebender](@/people/_index.md).
 
-## Add your profile
+## Optional (Members) - Add your profile
 
 1. In the [website repository](https://github.com/linebender/linebender.github.io), create `content/people/<your-github-username>.md` using your lowercase GitHub username.
 2. Copy the template below into the file. Replace the GitHub URL with yours and paste your profile link from Linebender Zulip. Uncomment any optional fields you want to share. If you omit your display name, the directory shows your GitHub username.
