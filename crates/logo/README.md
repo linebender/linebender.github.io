@@ -2,7 +2,7 @@
 
 ![Proposed Linebender horizontal lockup](../../static/brand/lockup.png)
 
-Run `cargo run --locked -p linebender_logo` from the repository’s `crates` directory to regenerate the mark and horizontal lockup in `static/brand/`. The SVGs have transparent backgrounds. The header colors the lockup with its theme color, and the favicon follows the browser’s color scheme. resvg renders the paper previews as PNGs at twice the SVG dimensions.
+Run `cargo run --locked -p linebender_logo` from the repository’s `crates` directory to regenerate the mark and horizontal lockup in `static/brand/`. The SVGs have transparent backgrounds. The header colors the lockup with its theme color, and the favicon follows the browser’s color scheme. resvg renders each paper preview as a PNG at twice the SVG dimensions.
 
 The mark reuses the community logo’s two curves. Parley shapes “Linebender” in Space Grotesk Medium (weight 500), and Skrifa draws those glyphs at the variation coordinates selected by Parley.
 
