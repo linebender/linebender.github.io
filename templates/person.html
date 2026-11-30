@@ -28,7 +28,10 @@
     {{ throw(message=page.path ~ ": enter your X handle without the @") }}
 {% endif %}
 
-<h1>{{ page.title | default(value=page.slug) }}</h1>
+<header class="profile-heading">
+    <img src="{{ links.github }}.png?size=160" width="80" height="80" alt="">
+    <h1>{{ page.title | default(value=page.slug) }}</h1>
+</header>
 {% if page.description %}<p>{{ page.description }}</p>{% endif %}
 {% set zulip_id = links.zulip | split(pat="#user/") | last | split(pat="-") | first %}
 <ul class="profile-links">

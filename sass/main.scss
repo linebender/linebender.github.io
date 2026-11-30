@@ -207,6 +207,22 @@ blockquote>:last-child {
   vertical-align: text-top;
 }
 
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  img {
+    border-radius: 50%;
+  }
+
+  h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 .zulip-contact {
   display: inline-block;
   padding: 0.5em 1em;
