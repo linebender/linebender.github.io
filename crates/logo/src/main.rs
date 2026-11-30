@@ -86,7 +86,7 @@ fn mark(x: f32, y: f32, height: f32) -> String {
 }
 fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &str) -> Result<()> {
     let svg = format!(
-        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'><title>{title}</title><style>:root {{ color: #161511 }} @media (prefers-color-scheme: dark) {{ :root {{ color: #fff }} }}</style><g fill='currentColor'>{body}</g></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='#161511'><title>{title}</title><style>@media (prefers-color-scheme: dark) {{ :root {{ color: #fff }} }}</style><g fill='currentColor'>{body}</g></svg>"
     );
     let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
     let mut image = tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
