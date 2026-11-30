@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 
+{% macro link(icon, label, url, text) %}
+<li>
+    <svg class="svg-icon" aria-hidden="true" focusable="false"><use href="/minima-social-icons.svg#{{ icon }}"></use></svg>
+    {{ label }}: <a href="{{ url }}" rel="me">{{ text }}</a>
+</li>
+{% endmacro link %}
+
 {% block content %}
 {% if page.content | trim %}
     {{ throw(message=page.path ~ ": put profile information in the front matter and leave the body empty") }}
@@ -23,11 +30,12 @@
 
 <h1>{{ page.title | default(value=page.slug) }}</h1>
 {% if page.description %}<p>{{ page.description }}</p>{% endif %}
-<ul>
-    <li><a href="{{ links.zulip }}">Linebender Zulip</a></li>
-    <li><a href="{{ links.github }}">@{{ page.slug }} on GitHub</a></li>
-    {% if links.homepage %}<li><a href="{{ links.homepage }}">Homepage</a></li>{% endif %}
-    {% if links.x %}<li><a href="https://x.com/{{ links.x }}">@{{ links.x }} on X</a></li>{% endif %}
-    {% if links.mastodon %}<li><a href="{{ links.mastodon }}" rel="me">Mastodon</a></li>{% endif %}
+{% set zulip_id = links.zulip | split(pat="#user/") | last | split(pat="-") | first %}
+<ul class="profile-links">
+    {{ self::link(icon="zulip", label="Zulip User ID", url=links.zulip, text=zulip_id) }}
+    {{ self::link(icon="github", label="GitHub", url=links.github, text="@" ~ page.slug) }}
+    {% if links.homepage %}{{ self::link(icon="homepage", label="Homepage", url=links.homepage, text=links.homepage) }}{% endif %}
+    {% if links.x %}{{ self::link(icon="x", label="X", url="https://x.com/" ~ links.x, text="@" ~ links.x) }}{% endif %}
+    {% if links.mastodon %}{{ self::link(icon="mastodon", label="Mastodon", url=links.mastodon, text=links.mastodon) }}{% endif %}
 </ul>
 {% endblock content %}

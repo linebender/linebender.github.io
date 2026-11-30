@@ -207,6 +207,17 @@ blockquote>:last-child {
   vertical-align: text-top;
 }
 
+.profile-links {
+  list-style: none;
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-links .svg-icon {
+  fill: currentColor;
+}
+
+.profile-links li+li,
 .social-media-list li+li {
   padding-top: 5px;
 }
