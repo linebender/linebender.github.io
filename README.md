@@ -15,15 +15,25 @@ The steps you need to get building the website locally are:
 
 Anyone who uses or contributes to Linebender projects can join [People of Linebender](https://linebender.org/people/).
 Create `content/people/<your-github-username>.md` and open a pull request with that one file.
-For example:
+Use the following front matter, leaving the rest of the file empty:
 
-```markdown
+```toml
 +++
-title = "Your display name"
-+++
+# title = "Your display name"
+# description = "A short description of your work or interests."
 
-A short introduction in your own words. You can include links to your projects or website.
+[extra]
+github = "https://github.com/your-github-username"
+zulip = "https://xi.zulipchat.com/#user/12345"
+# homepage = "https://example.org/"
+# x = "your_handle"
+# mastodon = "https://social.example/@your_handle"
++++
 ```
+
+Your GitHub and Linebender Zulip profile links are required. Use your lowercase GitHub username as the filename and copy your profile link from Linebender Zulip.
+Uncomment any optional fields you want to share. The site displays your GitHub username when you omit your name.
+Use an HTTPS URL for your homepage or Mastodon profile and omit the leading `@` from your X handle.
 
 Your filename becomes your public URL at `/people/<your-github-username>/`.
 After merge, the site lists your profile automatically and search engines can index it.

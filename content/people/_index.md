@@ -1,7 +1,8 @@
 +++
 title = "People of Linebender"
 description = "Meet the people who use and build Linebender projects."
-sort_by = "title"
+sort_by = "slug"
+page_template = "person.html"
 +++
 
 Meet the people who use and build Linebender projects.

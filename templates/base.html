@@ -6,6 +6,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {% set title = page.title | default(value=section.title | default(value="")) %}
+        {% if not title and page.slug %}{% set title = page.slug %}{% endif %}
         {% set description = page.description | default(value=section.description | default(value=title)) %}
         <!-- Begin Jekyll SEO tag v2.8.0 -->
         <title>{% if title %}{{title}} - {{config.title}}{% else %}| {{config.description}}{% endif %}</title>
