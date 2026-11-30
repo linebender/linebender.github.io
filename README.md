@@ -13,7 +13,8 @@ The steps you need to get building the website locally are:
 
 ## Add your profile
 
-Anyone who uses or contributes to Linebender projects can join [People of Linebender](https://linebender.org/people/).
+Members of the Linebender GitHub organization can submit their own profiles to [People of Linebender](https://linebender.org/people/).
+See [who can add a profile](content/people/_index.md#who-can-add-a-profile) for the distinction between contributors and members.
 Create `content/people/<your-github-username>.md` and open a pull request with that one file.
 Use the following front matter, leaving the rest of the file empty:
 
