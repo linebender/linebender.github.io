@@ -88,7 +88,7 @@ fn mark(x: f32, y: f32, height: f32) -> String {
 }
 fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &str) -> Result<()> {
     let svg = format!(
-        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}'><title>{title}</title><rect width='{width}' height='{height}' fill='{PAPER}'/><g fill='{INK}'>{body}</g></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'><title>{title}</title><rect width='{width}' height='{height}' fill='{PAPER}'/><g fill='{INK}'>{body}</g></svg>"
     );
     let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
     let mut image = tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
@@ -103,7 +103,7 @@ fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &s
 }
 fn main() -> Result<()> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let out = root.join("renders");
+    let out = root.join("../../static/brand");
     fs::create_dir_all(&out)?;
     let mut fonts = FontContext::new();
     let bytes = include_bytes!("../assets/spacegrotesk.ttf").to_vec();
