@@ -2,7 +2,7 @@
 
 ![Proposed Linebender horizontal lockup](renders/lockup.png)
 
-Run `cargo run --locked -p linebender-logo` from the repository’s `crates` directory to regenerate the mark and horizontal lockup in `renders/`. Each SVG contains vector outlines. resvg rasterizes each PNG at twice the SVG dimensions.
+Run `cargo run --locked -p linebender_logo` from the repository’s `crates` directory to regenerate the mark and horizontal lockup in `renders/`. Each SVG contains vector outlines. resvg rasterizes each PNG at twice the SVG dimensions.
 
 The mark reuses the community logo’s two curves in ink on a warm paper background. Parley shapes “Linebender” in Space Grotesk Medium (weight 500), and Skrifa draws those glyphs at the variation coordinates selected by Parley.
 

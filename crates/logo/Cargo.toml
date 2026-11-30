@@ -1,8 +1,8 @@
 [package]
-name = "linebender-logo"
+name = "linebender_logo"
 version = "0.1.0"
 edition = "2024"
-description = "Generate the Linebender paper mark and horizontal lockup"
+description = "Generate the Linebender logomark and horizontal lockup"
 license = "Apache-2.0"
 publish = false
 
