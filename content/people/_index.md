@@ -7,4 +7,4 @@ page_template = "person.html"
 
 Meet the members of Linebender who have chosen to share a profile.
 
-[Who can join the directory and how to add your profile](@/wiki/access.md).
+For who can join this page, [click here](@/wiki/access.md).
