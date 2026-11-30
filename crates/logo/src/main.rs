@@ -129,7 +129,7 @@ fn main() -> Result<()> {
     )?;
     export(
         &out,
-        "paper-mark",
+        "logomark",
         "Linebender",
         256,
         256,
