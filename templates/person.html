@@ -38,4 +38,5 @@
     {% if links.x %}{{ self::link(icon="x", label="X", url="https://x.com/" ~ links.x, text="@" ~ links.x) }}{% endif %}
     {% if links.mastodon %}{{ self::link(icon="mastodon", label="Mastodon", url=links.mastodon, text=links.mastodon) }}{% endif %}
 </ul>
+<a class="zulip-contact" href="https://xi.zulipchat.com/#narrow/dm/{{ zulip_id }}">Contact me on Zulip</a>
 {% endblock content %}

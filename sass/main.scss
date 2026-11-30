@@ -207,6 +207,19 @@ blockquote>:last-child {
   vertical-align: text-top;
 }
 
+.zulip-contact {
+  display: inline-block;
+  padding: 0.5em 1em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
 .profile-links {
   list-style: none;
   margin-left: 0;
