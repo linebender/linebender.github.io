@@ -5,18 +5,20 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% set title = page.title | default(value=section.title | default(value="")) %}
+        {% set description = page.description | default(value=section.description | default(value=title)) %}
         <!-- Begin Jekyll SEO tag v2.8.0 -->
-        <title>{% if page.title %}{{page.title}} - {{config.title}}{% else %}| {{config.description}}{% endif %}</title>
+        <title>{% if title %}{{title}} - {{config.title}}{% else %}| {{config.description}}{% endif %}</title>
         <meta name="generator" content="Zola v0.17.2">
-        <meta property="og:title" content="{% if page.title %}{{page.title}}{% else %}{{config.title}}{% endif %}">
+        <meta property="og:title" content="{% if title %}{{title}}{% else %}{{config.title}}{% endif %}">
         <meta property="og:locale" content="en_US">
-        <meta name="description" content="{% if page.title %}{{page.title}}{% else %}{{config.description}}{% endif %}">
+        <meta name="description" content="{% if description %}{{description}}{% else %}{{config.description}}{% endif %}">
         <meta property="og:description"
-            content="{% if page.title %}{{page.title}}{% else %}{{config.description}}{% endif %}">
+            content="{% if description %}{{description}}{% else %}{{config.description}}{% endif %}">
         <meta property="og:site_name" content="{{config.title}}">
         <meta property="og:type" content="website">
         <meta name="twitter:card" content="summary">
-        <meta property="twitter:title" content="{% if page.title %}{{page.title}}{% else %}{{config.title}}{% endif %}">
+        <meta property="twitter:title" content="{% if title %}{{title}}{% else %}{{config.title}}{% endif %}">
         <!-- End Jekyll SEO tag -->
         <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/logomark.svg">
         <link rel="stylesheet" href="/main.css">
@@ -60,6 +62,7 @@
                         {% block navlinks %}
                         <a class="page-link" href="/about">About</a>
                         <a class="page-link" href="/blog">Blog</a>
+                        <a class="page-link" href="/people/">People</a>
                         <a class="page-link" href="/wiki">Wiki</a>
                         {% endblock navlinks %}
                     </div>
