@@ -10,8 +10,6 @@ use skrifa::{
 use std::{error::Error, fmt::Write as _, fs, path::Path};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
-const PAPER: &str = "#f5f4ee";
-const INK: &str = "#161511";
 const WEIGHT: f32 = 500.0;
 
 #[derive(Default)]
@@ -82,16 +80,18 @@ fn lettering(fonts: &mut FontContext, family: &str, text: &str, cap: f32) -> Res
 fn mark(x: f32, y: f32, height: f32) -> String {
     let curves = include_str!("../assets/mark-fragment.svg");
     format!(
-        "<g transform='translate({x} {y}) scale({}) translate(-58 -6)' stroke='{INK}' fill='none' stroke-width='9.19' stroke-linecap='round' stroke-linejoin='round'>{curves}</g>",
+        "<g transform='translate({x} {y}) scale({}) translate(-58 -6)' stroke='currentColor' fill='none' stroke-width='9.19' stroke-linecap='round' stroke-linejoin='round'>{curves}</g>",
         height / 388.
     )
 }
 fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &str) -> Result<()> {
     let svg = format!(
-        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'><title>{title}</title><rect width='{width}' height='{height}' fill='{PAPER}'/><g fill='{INK}'>{body}</g></svg>"
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}'><title>{title}</title><style>:root {{ color: #161511 }} @media (prefers-color-scheme: dark) {{ :root {{ color: #fff }} }}</style><g fill='currentColor'>{body}</g></svg>"
     );
     let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
     let mut image = tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
+    // The PNG is the paper proof used in the README and PR.
+    image.fill(tiny_skia::Color::from_rgba8(245, 244, 238, 255));
     resvg::render(
         &tree,
         tiny_skia::Transform::from_scale(2., 2.),
