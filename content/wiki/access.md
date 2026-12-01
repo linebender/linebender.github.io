@@ -14,7 +14,7 @@ description = "How to become a Linebender contributor or organization member and
 ## Optional (Members) - Add your profile
 
 1. In the [website repository](https://github.com/linebender/linebender.github.io), create `content/people/<your-github-username>.md` using your lowercase GitHub username.
-2. Copy the template below into the file. Replace the GitHub URL with yours and paste your profile link from Linebender Zulip. Uncomment any optional fields you want to share. If you omit your display name, the directory shows your GitHub username.
+2. Copy the template below into the file. Enter your lowercase GitHub username and your numeric Linebender Zulip user ID. You can find the ID after `#user/` in your Zulip profile link. Uncomment any optional fields you want to share. If you omit your display name, the directory shows your GitHub username.
 3. Open a pull request with that file. Once it’s merged, your public profile appears at `/people/<your-github-username>/` and search engines can index it.
 
 ```toml
@@ -23,8 +23,8 @@ description = "How to become a Linebender contributor or organization member and
 # description = "A short description of your work or interests."
 
 [extra]
-github = "https://github.com/your-github-username"
-zulip = "https://xi.zulipchat.com/#user/12345"
+github = "your-github-username"
+zulip = 12345
 # homepage = "https://example.org/"
 # x = "your_handle"
 # mastodon = "https://social.example/@your_handle"
