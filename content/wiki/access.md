@@ -7,9 +7,9 @@ description = "How to become a Linebender contributor or organization member and
 
 **Contributor.** Anyone can submit a pull request to a Linebender project. Once you’ve submitted one, you’re a contributor.
 
-**Member.** You become a member when you accept an invitation from an admin of the [Linebender GitHub organization](https://github.com/linebender). This usually follows a conversation on [Linebender Zulip](https://xi.zulipchat.com/). Members can submit a pull request to list themselves in [People of Linebender](@/people/_index.md).
+**Member.** You become a member when you accept an invitation from an owner of the [Linebender GitHub organization](https://github.com/linebender). This usually follows a conversation on [Linebender Zulip](https://xi.zulipchat.com/). Members can submit a pull request to list themselves in [People of Linebender](@/people/_index.md).
 
-**Admin.** Admins hold the owner role in the Linebender GitHub organization. They invite members, approve new committers, and manage organization settings. The [contributor guidelines](@/contributor-guidelines.md#code-reviews) list the organization owners.
+**Owner.** Owners invite members to the Linebender GitHub organization, approve new committers, and manage organization settings. The [contributor guidelines](@/contributor-guidelines.md#code-reviews) list the organization owners.
 
 ## Optional (Members) - Add your profile
 
