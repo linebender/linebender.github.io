@@ -1,0 +1,30 @@
+{% macro avatar(username, size) %}
+<img src="https://github.com/{{ username }}.png?size=160" width="{{ size }}" height="{{ size }}" alt="" decoding="async">
+{% endmacro avatar %}
+
+{% macro link(icon, label, url, text, compact) %}
+{% set accessible_label = label %}
+{% if icon == "zulip" %}{% set accessible_label = "Zulip" %}{% endif %}
+<li>
+    {% if compact %}
+    <a href="{{ url }}" rel="me" aria-label="{{ accessible_label }}" title="{{ accessible_label }}">
+        <svg class="svg-icon" aria-hidden="true" focusable="false"><use href="/minima-social-icons.svg#{{ icon }}"></use></svg>
+    </a>
+    {% else %}
+    <svg class="svg-icon" aria-hidden="true" focusable="false"><use href="/minima-social-icons.svg#{{ icon }}"></use></svg>
+    {{ label }}: <a href="{{ url }}" rel="me">{{ text }}</a>
+    {% endif %}
+</li>
+{% endmacro link %}
+
+{% macro links(person, compact=false) %}
+{% set links = person.extra %}
+{% set github_url = "https://github.com/" ~ links.github %}
+<ul class="profile-links{% if compact %} profile-links--compact{% endif %}" role="list">
+    {{ self::link(icon="zulip", label="Zulip User ID", url="https://xi.zulipchat.com/#user/" ~ links.zulip, text=links.zulip, compact=compact) }}
+    {{ self::link(icon="github", label="GitHub", url=github_url, text="@" ~ person.slug, compact=compact) }}
+    {% if links.homepage %}{{ self::link(icon="homepage", label="Homepage", url=links.homepage, text=links.homepage, compact=compact) }}{% endif %}
+    {% if links.x %}{{ self::link(icon="x", label="X", url="https://x.com/" ~ links.x, text="@" ~ links.x, compact=compact) }}{% endif %}
+    {% if links.mastodon %}{{ self::link(icon="mastodon", label="Mastodon", url=links.mastodon, text=links.mastodon, compact=compact) }}{% endif %}
+</ul>
+{% endmacro links %}
