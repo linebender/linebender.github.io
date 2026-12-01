@@ -11,10 +11,6 @@ The steps you need to get building the website locally are:
  2. Run `zola serve` in a terminal
  3. Go to the address logged to the terminal window (usually [localhost:1111](http://localhost:1111)).
 
-## Add your profile
-
-See [Linebender access](content/wiki/access.md) for directory eligibility, the profile template, and submission instructions.
-
 # Deployment
 
 This website is automatically deployed every time a PR is merged using GitHub Actions.
