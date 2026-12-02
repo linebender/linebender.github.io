@@ -9,14 +9,14 @@ Masonry is the widget system developed by Linebender. It provides a non-opiniona
 
 Xilem is our flagship GUI project, inspired by SwiftUI, which uses Masonry for its widgets. It lets you build user interfaces declaratively by composing lightweight views together, and will diff them to provide minimal updates to a retained layer.
 
-## Notables changes
+## Notable changes
 
 This is a transitory release, with lots of small quality-of-life improvements.
 We expect to make a more impactful release before the end of the year.
 
 ### Subwindows
 
-Users can now create "subwindows", which are graphical elements that display on top of everything else in the UI.
+Masonry now has "subwindows", which are graphical elements that display on top of everything else in the UI.
 
 Subwindows can be persistent, or they can be "attached" to a widget, in which case they disappear when the widget does.
 
@@ -29,7 +29,7 @@ Current built-in subwindows include `Selector` for multi-options menus and `Tool
 
 ### Property cascading
 
-A basic property cascading system has been added, based on the new `PropertyStack` type.
+We've added a basic property cascading system, based on a new `PropertyStack` type.
 
 Property cascading lets you set up a theme so that a widget has certain properties (e.g. a certain background color) by default, and a different properties when the widget is hovered, focused, clicked, etc.
 
@@ -47,9 +47,9 @@ The new system also reads some properties from all widgets by default such as ba
 
 ### Masonry Testing uses Vello CPU
 
-Masonry's testing harness now used Vello CPU as its renderer. This has two major impacts:
+Masonry's testing harness now uses Vello CPU as its renderer. This has two major impacts:
 
-- Screenshot tests run much, *much* faster without the need to set up a WGPU context.
+- Screenshot tests run much, *much* faster without the need to set up a WGPU context every time.
 - Screenshot tests are deterministic, and the screenshot tolerance parameter has been removed.
 
 
