@@ -1,9 +1,9 @@
 +++
-title = "Xilem 0.4.0 and Masonry 0.4.0 release"
+title = "Xilem 0.5.0 and Masonry 0.5.0 release"
 authors = ["Olivier Faure"]
 +++
 
-We have released Xilem v0.4.0 and Masonry v0.4.0.
+We have released [Xilem v0.5.0] and [Masonry v0.5.0].
 
 Masonry is the widget system developed by Linebender. It provides a non-opinionated retained widget tree, designed as a base layer for high-level GUI frameworks.
 
@@ -235,6 +235,8 @@ Masonry has a new gallery example which showcases our different widgets.
 - [#1754] Edit tree_arena code to better unify safe and unsafe version (@PoignardAzur)
 - [#1468] tree_arena: Support reparenting of root nodes (@no-materials)
 
+[Xilem v0.5.0]: https://crates.io/crates/xilem/0.5.0
+[Masonry v0.5.0]: https://crates.io/crates/masonry/0.5.0
 
 [#1895]: https://github.com/linebender/xilem/pull/1895
 [#1894]: https://github.com/linebender/xilem/pull/1894
