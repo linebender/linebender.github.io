@@ -65,175 +65,175 @@ Masonry has a new gallery example which showcases our different widgets.
 
 ### Xilem
 
-- [#1868] fix(xilem_masonry): insert ZStack elements at splice index
-- [#1822] xilem: WindowView::with_default_properties for runtime theme swap
-- [#1830] Adds initial Linux-specific window attributes
-- [#1831] Apply default font to fix number rendering in fontconfig environments
-- [#1801] docs: document running Android examples with cargo-apk
-- [#1783] feat: `app.with_on_start()` function
-- [#1782] feat: `WindowOptions` for macOS
-- [#1772] feat: `label()` letter/word spacing
-- [#1776] Add option to set default base color to Xilem apps
-- [#1683] Check keep_running after Action state mutations
-- [#1673] Expose some Label widget options from Label view
-- [#1672] Expose Portal widget options form Portal view
-- [#1644] xilem_web: Pass `State` to `after_build` and `after_rebuild` methods
-- [#780] xilem_web: Add open and save file example
-- [#1520] Fix Portal view internals
-- [#1503] Split off code into new `xilem_masonry` crate
-- [#1507] Write guidelines for writing Xilem doc examples
-- [#1488] Rename map_message to map_message_result and add some documentation.
-- [#1500] Remove `ViewCtx::state_changed`
-- [#1505] Accept state in initializer of `task` view of Xilem
-- [#1486] Remove unused `AsyncCtx` and `PhantomView` traits
-- [#1479] Use `SystemUi` for labels in Xilem by default
-- [#1476] Use random view ids for more views
-- [#1470] Rename MessageContext to MessageCtx
-- [#1471] Lift common `View` wrappers to xilem-core
-- [#1443] Add Xilem controls to edit text views' size.
+- [#1868] fix(xilem_masonry): insert ZStack elements at splice index (@Hobr)
+- [#1822] xilem: WindowView::with_default_properties for runtime theme swap (@mark-ik)
+- [#1830] Adds initial Linux-specific window attributes (@crutchcorn)
+- [#1831] Apply default font to fix number rendering in fontconfig environments (@crutchcorn)
+- [#1801] docs: document running Android examples with cargo-apk (@SAY-5)
+- [#1783] feat: `app.with_on_start()` function (@l0uisgrange)
+- [#1782] feat: `WindowOptions` for macOS (@l0uisgrange)
+- [#1772] feat: `label()` letter/word spacing (@l0uisgrange)
+- [#1776] Add option to set default base color to Xilem apps (@RagibHasin)
+- [#1683] Check keep_running after Action state mutations (@backkem)
+- [#1673] Expose some Label widget options from Label view (@RagibHasin)
+- [#1672] Expose Portal widget options form Portal view (@RagibHasin)
+- [#1644] xilem_web: Pass `State` to `after_build` and `after_rebuild` methods (@flosse)
+- [#780] xilem_web: Add open and save file example (@flosse)
+- [#1520] Fix Portal view internals (@PoignardAzur)
+- [#1503] Split off code into new `xilem_masonry` crate (@PoignardAzur)
+- [#1507] Write guidelines for writing Xilem doc examples (@PoignardAzur)
+- [#1488] Rename map_message to map_message_result and add some documentation. (@PoignardAzur)
+- [#1500] Remove `ViewCtx::state_changed` (@PoignardAzur)
+- [#1505] Accept state in initializer of `task` view of Xilem (@RagibHasin)
+- [#1486] Remove unused `AsyncCtx` and `PhantomView` traits (@PoignardAzur)
+- [#1479] Use `SystemUi` for labels in Xilem by default (@DJMcNab)
+- [#1476] Use random view ids for more views (@DJMcNab)
+- [#1470] Rename MessageContext to MessageCtx (@PoignardAzur)
+- [#1471] Lift common `View` wrappers to xilem-core (@RagibHasin)
+- [#1443] Add Xilem controls to edit text views' size. (@PoignardAzur)
 
 
 ### Masonry
 
-- [#1895] Add RenderRootSignal::UnhandledTextEvent - #1895
-- [#1894] Add scene validation to paint pass
-- [#1889] Add Masonry tooltip events
-- [#1888] Remove PaintLayerMode and LayerCollector
-- [#1884] Have TestHarness methods use WidgetTag instead of WidgetId
-- [#1880] Add SubwindowId type
-- [#1873] Fix Selector menu to use attached subwindows
-- [#1854] masonry: Add `RenderRoot::scale_factor` and wire up scale factor in `TestHarness`
-- [#1853] masonry: Fix crash when adding children during pointer event handling
-- [#1839] Remove screenshot tolerance from tests
-- [#1832] Fix TextInput placeholder invisible to assistive technologies
-- [#1821] masonry: allow swapping tree-wide default properties at runtime
-- [#1798] MacOS: Present next frame in single CATransaction when resized from bottom left
-- [#1806] Remove `ComposeCtx::needs_compose`.
-- [#1804] Make scale factor more widely accessible.
-- [#1807] Remove `Ctx::window_origin`.
-- [#1808] Rename `WidgetState::paint_insets` to `paint_box_insets`.
-- [#1773] Make Scrollbar auto-hideable
-- [#1791] Add `Rect` support for `ObjectFit::affine`.
-- [#1771] Make Scrollbar collapse when not hovered
-- [#1769] Fix Parley glyph y-offset rendering
-- [#1762] Add TestHarness::redraw method
-- [#1763] Change TestHarness's window_size argument to be PhysicalSize
-- [#1739] Switch masonry_testing to using vello_cpu and tweak screenshot defaults
-- [#1743] Add `NewWidget::with_erased_tag()` method
-- [#1706] Add `Pagination` widget.
-- [#1551] Fix jittering during window resize on MacOS for WGPU/Metal
-- [#1697] radio button: Don't stroke the border twice
-- [#1690] Add `LayoutCtx::child_is_stashed` method
-- [#1677] Add `action` pass.
-- [#1676] Add `Svg` widget.
-- [#1668] Use PropertySet type in more places
-- [#1678] Use glob imports in `theme.rs`
-- [#1671] Improve baseline support across all widgets.
-- [#1591] Add Selector layer
-- [#1675] Make `ObjectFit` more generally useful and fix `MinContent`.
-- [#1663] Add concept of "attached layers" to Masonry
-- [#1674] Fix alignment of oversized children.
-- [#1670] Fix Slider widget not working with non-mouse pointers
-- [#1654] Add `StepInput` widget.
-- [#1659] Add `Widget::propagates_pointer_interaction` method.
-- [#1665] Improve `Label` text layout caching.
-- [#1661] Add `Update::FontsChanged`.
-- [#1660] Add CollapsePanel and DisclosureButton widgets
-- [#1647] Give focus to TextArea when clicking TextInput padding
-- [#1648] Allow bubbling of events targeting disabled widgets.
-- [#1641] Add `Divider` widget.
-- [#1607] Implement borders in Masonry Core.
-- [#1593] Implement `Background` in Masonry Core.
-- [#1606] Implement `Padding` in Masonry Core.
-- [#1630] Add an initial widget gallery for Masonry
-- [#1632] Add `TestHarness::print_render_snapshot()` method
-- [#1633] Add `TestHarness::accessibility_click_on()` method
-- [#1622] Redefine `WidgetState::paint_rect`.
-- [#1619] Remove `WidgetState::layout_rect`.
-- [#1615] Fix scrolling a nested child into view.
-- [#1618] Fix various widget baselines.
-- [#1616] Simplify `Flex` baseline calculation.
-- [#1617] Fix baseline pixel snapping.
-- [#1596] masonry: add keyboard + accessibility scrolling for Portal/ScrollBar
-- [#1608] masonry: improve Slider accessibility metadata
-- [#1604] masonry_winit: Remove window ID from on_wgpu_ready
-- [#1595] Add `Property::matches` method.
-- [#1600] masonry_winit: allow configuring WGPU device request
-- [#1590] Implement `BoxShadow` in Masonry Core.
-- [#1586] masonry_winit: add AppDriver::on_wgpu_ready callback
-- [#1587] Fix `Portal` scrollbar rendering.
-- [#1541] Add Tooltip layer
-- [#1584] Add `NewWidget::new_with`.
-- [#1580] Fix `Split` bar area.
-- [#1583] Disable pointer scroll in `Portal` when constrained.
-- [#1564] Add `Sanitize` util trait.
-- [#1571] Make `WidgetId::next()` private and remove most uses.
-- [#1568] Add fallback when creating ClipboardContext
-- [#1559] Add runtime benchmark to Masonry
-- [#1558] Add Masonry logo
-- [#1529] Refactor `WidgetTag` code and add `WidgetTag::unique`.
-- [#1526] Implement `Into<BrushRef>` for `BorderColor`.
-- [#1513] Add `WidgetMut::id`.
-- [#1502] Add `swap_children` to collection widgets.
-- [#1494] Add efficient child replacement methods to widgets.
-- [#1454] Add test_property_set
-- [#1449] Add root padding parameter to TestHarness
-- [#1441] masonry: Use `ui-events` from `masonry_core`
+- [#1895] Add RenderRootSignal::UnhandledTextEvent - #1895 (@PoignardAzur)
+- [#1894] Add scene validation to paint pass (@PoignardAzur)
+- [#1889] Add Masonry tooltip events (@PoignardAzur)
+- [#1888] Remove PaintLayerMode and LayerCollector (@PoignardAzur)
+- [#1884] Have TestHarness methods use WidgetTag instead of WidgetId (@PoignardAzur)
+- [#1880] Add SubwindowId type (@PoignardAzur)
+- [#1873] Fix Selector menu to use attached subwindows (@PoignardAzur)
+- [#1854] masonry: Add `RenderRoot::scale_factor` and wire up scale factor in `TestHarness` (@tomcur)
+- [#1853] masonry: Fix crash when adding children during pointer event handling (@tomcur)
+- [#1839] Remove screenshot tolerance from tests (@Una539)
+- [#1832] Fix TextInput placeholder invisible to assistive technologies (@Stasshe)
+- [#1821] masonry: allow swapping tree-wide default properties at runtime (@mark-ik)
+- [#1798] MacOS: Present next frame in single CATransaction when resized from bottom left (@noelgbl)
+- [#1806] Remove `ComposeCtx::needs_compose`. (@xStrom)
+- [#1804] Make scale factor more widely accessible. (@xStrom)
+- [#1807] Remove `Ctx::window_origin`. (@xStrom)
+- [#1808] Rename `WidgetState::paint_insets` to `paint_box_insets`. (@xStrom)
+- [#1773] Make Scrollbar auto-hideable (@RagibHasin)
+- [#1791] Add `Rect` support for `ObjectFit::affine`. (@xStrom)
+- [#1771] Make Scrollbar collapse when not hovered (@RagibHasin)
+- [#1769] Fix Parley glyph y-offset rendering (@waywardmonkeys)
+- [#1762] Add TestHarness::redraw method (@PoignardAzur)
+- [#1763] Change TestHarness's window_size argument to be PhysicalSize (@PoignardAzur)
+- [#1739] Switch masonry_testing to using vello_cpu and tweak screenshot defaults (@PoignardAzur)
+- [#1743] Add `NewWidget::with_erased_tag()` method (@PoignardAzur)
+- [#1706] Add `Pagination` widget. (@xStrom)
+- [#1551] Fix jittering during window resize on MacOS for WGPU/Metal (@noelgbl)
+- [#1697] radio button: Don't stroke the border twice (@waywardmonkeys)
+- [#1690] Add `LayoutCtx::child_is_stashed` method (@PoignardAzur)
+- [#1677] Add `action` pass. (@xStrom)
+- [#1676] Add `Svg` widget. (@xStrom)
+- [#1668] Use PropertySet type in more places (@PoignardAzur)
+- [#1678] Use glob imports in `theme.rs` (@PoignardAzur)
+- [#1671] Improve baseline support across all widgets. (@xStrom)
+- [#1591] Add Selector layer (@PoignardAzur)
+- [#1675] Make `ObjectFit` more generally useful and fix `MinContent`. (@xStrom)
+- [#1663] Add concept of "attached layers" to Masonry (@PoignardAzur)
+- [#1674] Fix alignment of oversized children. (@xStrom)
+- [#1670] Fix Slider widget not working with non-mouse pointers (@RagibHasin)
+- [#1654] Add `StepInput` widget. (@xStrom)
+- [#1659] Add `Widget::propagates_pointer_interaction` method. (@PoignardAzur)
+- [#1665] Improve `Label` text layout caching. (@xStrom)
+- [#1661] Add `Update::FontsChanged`. (@xStrom)
+- [#1660] Add CollapsePanel and DisclosureButton widgets (@PoignardAzur)
+- [#1647] Give focus to TextArea when clicking TextInput padding (@PoignardAzur)
+- [#1648] Allow bubbling of events targeting disabled widgets. (@PoignardAzur)
+- [#1641] Add `Divider` widget. (@xStrom)
+- [#1607] Implement borders in Masonry Core. (@xStrom)
+- [#1593] Implement `Background` in Masonry Core. (@xStrom)
+- [#1606] Implement `Padding` in Masonry Core. (@xStrom)
+- [#1630] Add an initial widget gallery for Masonry (@waywardmonkeys)
+- [#1632] Add `TestHarness::print_render_snapshot()` method (@PoignardAzur)
+- [#1633] Add `TestHarness::accessibility_click_on()` method (@PoignardAzur)
+- [#1622] Redefine `WidgetState::paint_rect`. (@xStrom)
+- [#1619] Remove `WidgetState::layout_rect`. (@xStrom)
+- [#1615] Fix scrolling a nested child into view. (@xStrom)
+- [#1618] Fix various widget baselines. (@xStrom)
+- [#1616] Simplify `Flex` baseline calculation. (@xStrom)
+- [#1617] Fix baseline pixel snapping. (@xStrom)
+- [#1596] masonry: add keyboard + accessibility scrolling for Portal/ScrollBar (@waywardmonkeys)
+- [#1608] masonry: improve Slider accessibility metadata (@waywardmonkeys)
+- [#1604] masonry_winit: Remove window ID from on_wgpu_ready (@waywardmonkeys)
+- [#1595] Add `Property::matches` method. (@xStrom)
+- [#1600] masonry_winit: allow configuring WGPU device request (@waywardmonkeys)
+- [#1590] Implement `BoxShadow` in Masonry Core. (@xStrom)
+- [#1586] masonry_winit: add AppDriver::on_wgpu_ready callback (@waywardmonkeys)
+- [#1587] Fix `Portal` scrollbar rendering. (@xStrom)
+- [#1541] Add Tooltip layer (@PoignardAzur)
+- [#1584] Add `NewWidget::new_with`. (@xStrom)
+- [#1580] Fix `Split` bar area. (@xStrom)
+- [#1583] Disable pointer scroll in `Portal` when constrained. (@xStrom)
+- [#1564] Add `Sanitize` util trait. (@xStrom)
+- [#1571] Make `WidgetId::next()` private and remove most uses. (@PoignardAzur)
+- [#1568] Add fallback when creating ClipboardContext (@PoignardAzur)
+- [#1559] Add runtime benchmark to Masonry (@PoignardAzur)
+- [#1558] Add Masonry logo (@PoignardAzur)
+- [#1529] Refactor `WidgetTag` code and add `WidgetTag::unique`. (@PoignardAzur)
+- [#1526] Implement `Into<BrushRef>` for `BorderColor`. (@PoignardAzur)
+- [#1513] Add `WidgetMut::id`. (@xStrom)
+- [#1502] Add `swap_children` to collection widgets. (@xStrom)
+- [#1494] Add efficient child replacement methods to widgets. (@xStrom)
+- [#1454] Add test_property_set (@PoignardAzur)
+- [#1449] Add root padding parameter to TestHarness (@PoignardAzur)
+- [#1441] masonry: Use `ui-events` from `masonry_core` (@waywardmonkeys)
 
 
 ### Masonry and Xilem
 
-- [#1892] Remove VariableLabel
-- [#1890] Add widget timers to Masonry and use them for delayed UI behavior
-- [#1870] Rename concept of Layer to Subwindow
-- [#1842] feat(masonry): property stack mutations
-- [#1826] feat: emit TextAction::Cancelled on Escape key press and expose on_escape callback for TextInput
-- [#1796] Migrate VirtualScroll onto `understory_virtual_list`
-- [#1788] Migrate all logical pixel `Property` values to `Length`.
-- [#1787] Change widget local coordinates to logical pixels.
-- [#1764] Rename HasProperty to UsesProperty
-- [#1742] Add a bunch of Debug impls
-- [#1729] Move changed_properties from Masonry to Xilem
-- [#1712] Refactor NewWidget constructors
-- [#1708] Add Xilem view for `Svg`.
-- [#1709] Add Xilem view for `CollapsePanel`.
-- [#1691] Refactor properties to implement cascading
-- [#1707] Add Xilem view for `Divider`.
-- [#1696] masonry: author paint with `imaging` `Painter` instead of `vello::Scene`
-- [#1662] Add radio buttons
-- [#1667] Rename "Properties" to "PropertySet"
-- [#1635] masonry: badges + badged overlays
-- [#1651] Refactor how Xilem handles async actions
-- [#1655] Add `decorative` option for Images with no accessibility node
-- [#1652] Implement From for all enum types on `Background`
-- [#1645] Implement `Clone` for `Properties`.
-- [#1636] Implement border and padding layout in Masonry Core.
-- [#1611] masonry: add Switch widget
-- [#1602] masonry: improve Split interaction + add playground example
-- [#1588] Move generic box properties to core.
-- [#1579] Remove pixel rounding from `Split`.
-- [#1578] Clean up `Split` widget.
-- [#1560] Add a new layout system.
-- [#1565] Move `Length` and `AsUnit` to `masonry_core`.
-- [#1519] Add Canvas widget
-- [#1534] Have Masonry import `kurbo::Axis`.
-- [#1527] Add `Gap` property to `Flex` and `Grid`
-- [#1528] Add alt-text to Image widget
-- [#1510] Add `CollectionWidget` and implement it for collection widgets.
-- [#1504] Fix `TextInput` placeholder text alignment
-- [#1497] Standardize widget child management methods.
-- [#1492] Create FocusedBorderColor property
-- [#1493] Allow replacing children in all widgets.
-- [#1491] Remove duplicate flag updates.
-- [#1482] Add `Passthrough` widget and use it for Xilem `AnyView`
-- [#1440] Resize observer, for getting an update when the size of a widget changes
+- [#1892] Remove VariableLabel (@PoignardAzur)
+- [#1890] Add widget timers to Masonry and use them for delayed UI behavior (@PoignardAzur)
+- [#1870] Rename concept of Layer to Subwindow (@PoignardAzur)
+- [#1842] feat(masonry): property stack mutations (@tonymushah)
+- [#1826] feat: emit TextAction::Cancelled on Escape key press and expose on_escape callback for TextInput (@phamsongnewl)
+- [#1796] Migrate VirtualScroll onto `understory_virtual_list` (@RagibHasin)
+- [#1788] Migrate all logical pixel `Property` values to `Length`. (@xStrom)
+- [#1787] Change widget local coordinates to logical pixels. (@xStrom)
+- [#1764] Rename HasProperty to UsesProperty (@PoignardAzur)
+- [#1742] Add a bunch of Debug impls (@PoignardAzur)
+- [#1729] Move changed_properties from Masonry to Xilem (@PoignardAzur)
+- [#1712] Refactor NewWidget constructors (@PoignardAzur)
+- [#1708] Add Xilem view for `Svg`. (@xStrom)
+- [#1709] Add Xilem view for `CollapsePanel`. (@xStrom)
+- [#1691] Refactor properties to implement cascading (@PoignardAzur)
+- [#1707] Add Xilem view for `Divider`. (@xStrom)
+- [#1696] masonry: author paint with `imaging` `Painter` instead of `vello::Scene` (@waywardmonkeys)
+- [#1662] Add radio buttons (@PoignardAzur)
+- [#1667] Rename "Properties" to "PropertySet" (@PoignardAzur)
+- [#1635] masonry: badges + badged overlays (@waywardmonkeys)
+- [#1651] Refactor how Xilem handles async actions (@PoignardAzur)
+- [#1655] Add `decorative` option for Images with no accessibility node (@PoignardAzur)
+- [#1652] Implement From for all enum types on `Background` (@MSILycanthropy)
+- [#1645] Implement `Clone` for `Properties`. (@xStrom)
+- [#1636] Implement border and padding layout in Masonry Core. (@xStrom)
+- [#1611] masonry: add Switch widget (@waywardmonkeys)
+- [#1602] masonry: improve Split interaction + add playground example (@waywardmonkeys)
+- [#1588] Move generic box properties to core. (@xStrom)
+- [#1579] Remove pixel rounding from `Split`. (@xStrom)
+- [#1578] Clean up `Split` widget. (@xStrom)
+- [#1560] Add a new layout system. (@xStrom)
+- [#1565] Move `Length` and `AsUnit` to `masonry_core`. (@xStrom)
+- [#1519] Add Canvas widget (@Philipp-M)
+- [#1534] Have Masonry import `kurbo::Axis`. (@PoignardAzur)
+- [#1527] Add `Gap` property to `Flex` and `Grid` (@PoignardAzur)
+- [#1528] Add alt-text to Image widget (@PoignardAzur)
+- [#1510] Add `CollectionWidget` and implement it for collection widgets. (@xStrom)
+- [#1504] Fix `TextInput` placeholder text alignment (@eliheuer)
+- [#1497] Standardize widget child management methods. (@xStrom)
+- [#1492] Create FocusedBorderColor property (@PoignardAzur)
+- [#1493] Allow replacing children in all widgets. (@xStrom)
+- [#1491] Remove duplicate flag updates. (@xStrom)
+- [#1482] Add `Passthrough` widget and use it for Xilem `AnyView` (@PoignardAzur)
+- [#1440] Resize observer, for getting an update when the size of a widget changes (@DJMcNab)
 
 
 ### Tree Arena
 
-- [#1834] tree_arena: make the crate no_std + alloc
-- [#1754] Edit tree_arena code to better unify safe and unsafe version
-- [#1468] tree_arena: Support reparenting of root nodes
+- [#1834] tree_arena: make the crate no_std + alloc (@goyox86)
+- [#1754] Edit tree_arena code to better unify safe and unsafe version (@PoignardAzur)
+- [#1468] tree_arena: Support reparenting of root nodes (@no-materials)
 
 
 [#1895]: https://github.com/linebender/xilem/pull/1895
