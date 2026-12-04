@@ -56,6 +56,7 @@ Below is a list of the main Linebender projects, and a short description of each
  - [`fontique`][fontique] - Font enumeration and fallback.
  - [`velato`][velato] - Convert Lottie animations to Vello scenes for rendering.
  - [`vello_svg`][vello_svg] - Convert SVG documents to Vello scenes for rendering.
+ - [`bevy_vello`][bevy_vello] - Render vector graphics with Vello in the Bevy game engine.
  - [`interpoli`][interpoli] - Functionality for animating values.
  - [`kompari`][kompari] - A tool for detecting and reporting differences in images.
  - [`norad`][norad] - Read, write, and manipulate [Unified Font Object] files, a common font-design format.
@@ -138,6 +139,7 @@ Below is a list of the main Linebender projects, and a short description of each
 [2d.graphics]: https://github.com/linebender/2d.graphics
 [velato]: https://github.com/linebender/velato
 [vello_svg]: https://github.com/linebender/vello_svg
+[bevy_vello]: https://github.com/linebender/bevy_vello
 [interpoli]: https://github.com/linebender/interpoli
 [kompari]: https://github.com/linebender/kompari
 [parley]: https://github.com/linebender/parley
