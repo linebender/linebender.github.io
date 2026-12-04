@@ -68,6 +68,13 @@ main {
   display: block;
 }
 
+.contact-button {
+  display: inline-block;
+  padding: 0.4em 0.9em;
+  border: 1px solid currentColor;
+  border-radius: 0.3em;
+}
+
 iframe {
   display: block;
   margin-right: auto;

@@ -29,7 +29,7 @@ Here are our policies around code review:
 * Usually we wait for the original author of the PR to commit if they have write access.
 * Both merge and squash commits are fine, it’s up to the committer.
 * We give write access to everyone with a good faith intent to improve the code. Usually this is shortly after the first commit.
-* There are currently five owners: @raphlinus, @dfrg, @DJMcNab, @xStrom, and @cmyr. They approve new committers and can make changes to the organization.
+* Owners approve new committers and can make changes to the organization. You can [contact a Linebender owner](@/about.md#contact-linebender-owners) on Zulip.
 
 We struggle with getting PRs approved and landed quickly. To try to improve that, here are some suggestions.
 

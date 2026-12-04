@@ -12,6 +12,19 @@ A separate page describes our [contributor guidelines].
 
 The organization was started by [Raph Levien], and he informally leads and drives the work forward.
 
+## Contact Linebender owners
+
+For private matters, choose an owner below and start a direct message on Zulip.
+
+- Raph Levien ([@raphlinus](https://github.com/raphlinus))
+- Chad Brokaw ([@dfrg](https://github.com/dfrg))
+- Daniel McNab ([@DJMcNab](https://github.com/DJMcNab))
+- Kaur Kuut ([@xStrom](https://github.com/xStrom))
+- Colin Rofls ([@cmyr](https://github.com/cmyr))
+- Spencer Imbleau ([@nuzzles](https://github.com/nuzzles))
+
+<a class="contact-button" href="https://xi.zulipchat.com/#narrow/is/dm">Contact on Zulip</a>
+
 [Linebender organization on GitHub]: https://github.com/linebender
 [rust]: https://rust-lang.org
 [xi.zulip]: https://xi.zulipchat.com
