@@ -11,7 +11,7 @@ We hang out on the [Linebender Zulip][xi.zulip] and always welcome new people.
 
 # Linebender projects
 
-Below is a list of the main Linebender projects, and a short description of each project's purpose, as of 2024-12-07.
+Below is a list of the main Linebender projects, and a short description of each project's purpose, as of 2026-12-04.
 
 ## Crates (actively developed)
 
