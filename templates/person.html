@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "person_macros.html" as person_macros %}
+
+{% block content %}
+{% if page.content | trim %}
+    {{ throw(message=page.path ~ ": put profile information in the front matter and leave the body empty") }}
+{% endif %}
+{% set links = page.extra %}
+{% if not links.github or links.github != page.slug %}
+    {{ throw(message=page.path ~ ": set extra.github to the GitHub username matching your filename") }}
+{% endif %}
+{% if not links.zulip or not links.zulip is number or links.zulip < 1 or links.zulip != links.zulip | round %}
+    {{ throw(message=page.path ~ ": set extra.zulip to your numeric Linebender Zulip user ID") }}
+{% endif %}
+{% for field in ["homepage", "mastodon"] %}
+    {% if links[field] and not links[field] is starting_with("https://") %}
+        {{ throw(message=page.path ~ ": use an HTTPS URL for " ~ field) }}
+    {% endif %}
+{% endfor %}
+{% if links.x and not links.x is matching("^[A-Za-z0-9_]{1,15}$") %}
+    {{ throw(message=page.path ~ ": enter your X handle without the @") }}
+{% endif %}
+
+<p><a href="{{ get_url(path='@/people/_index.md') | safe }}"><span aria-hidden="true">←</span> People of Linebender</a></p>
+<header class="profile-heading">
+    {{ person_macros::avatar(username=links.github, size=80) }}
+    <h1>{{ page.title | default(value=page.slug) }}</h1>
+</header>
+{% if page.description %}<p>{{ page.description }}</p>{% endif %}
+{{ person_macros::links(person=page) }}
+<a class="zulip-contact" href="https://xi.zulipchat.com/#narrow/dm/{{ links.zulip }}">Contact me on Zulip</a>
+{% endblock content %}

@@ -104,6 +104,10 @@ ol {
   margin-left: 30px;
 }
 
+.page-content hr + ul {
+  margin-top: 15px;
+}
+
 li>ul,
 li>ol {
   margin-bottom: 0;
@@ -207,8 +211,141 @@ blockquote>:last-child {
   vertical-align: text-top;
 }
 
+.profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  img {
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+
+  h1 {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.zulip-contact {
+  display: inline-block;
+  padding: 0.5em 1em;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-weight: 600;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.profile-links {
+  list-style: none;
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-links .svg-icon {
+  fill: currentColor;
+}
+
+.profile-links li+li,
 .social-media-list li+li {
   padding-top: 5px;
+}
+
+.people-intro {
+  max-width: 62ch;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+
+.people-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--table-row-alt-color);
+  border: 1px solid var(--border-color);
+  border-radius: 0.625rem;
+  overflow-wrap: anywhere;
+}
+
+.people-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-left: 1rem;
+
+  > div {
+    min-width: 0;
+    padding-top: 0.75rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  img {
+    flex: none;
+    margin: 0;
+    border-radius: 0 0.5625rem 0 0.5rem;
+    background: var(--bg-color);
+    object-fit: cover;
+  }
+}
+
+.people-card-description {
+  margin: 0.5rem 1rem 0.75rem;
+}
+
+.people-card-profile,
+.people-card-profile:visited {
+  align-self: flex-end;
+  margin: auto 1rem 0.75rem;
+  color: var(--anchor-visited-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.profile-links--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+
+  li+li {
+    padding-top: 0;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--fg-color);
+    border-radius: 0.25rem;
+
+    &:hover {
+      background: var(--border-color);
+    }
+  }
+
+  .svg-icon {
+    padding-right: 0;
+  }
 }
 
 table {

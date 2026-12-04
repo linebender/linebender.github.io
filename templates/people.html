@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "person_macros.html" as person_macros %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+<div class="people-intro">
+    {{ section.content | safe }}
+</div>
+{% if section.pages %}
+<ul class="people-grid" role="list">
+    {% for person in section.pages %}
+    {% set name = person.title | default(value=person.slug) %}
+    <li class="people-card">
+        <header class="people-card-heading">
+            <div>
+                <h2>{{ name }}</h2>
+                {{ person_macros::links(person=person, compact=true) }}
+            </div>
+            {{ person_macros::avatar(username=person.slug, size=64) }}
+        </header>
+        {% if person.description %}<p class="people-card-description">{{ person.description }}</p>{% endif %}
+        <a class="people-card-profile" href="{{ person.permalink | safe }}" aria-label="View profile for {{ name }}">View profile <span aria-hidden="true">→</span></a>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock content %}
