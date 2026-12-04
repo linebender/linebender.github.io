@@ -1,0 +1,138 @@
+use parley::{
+    FontContext, FontFamily, FontWeight, Layout, LayoutContext, PositionedLayoutItem, StyleProperty,
+};
+use resvg::{tiny_skia, usvg};
+use skrifa::{
+    FontRef, GlyphId, MetadataProvider,
+    instance::{NormalizedCoord, Size},
+    outline::{DrawSettings, OutlinePen},
+};
+use std::{error::Error, fmt::Write as _, fs, path::Path};
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+const WEIGHT: f32 = 500.0;
+
+#[derive(Default)]
+struct PathData(String);
+impl OutlinePen for PathData {
+    fn move_to(&mut self, x: f32, y: f32) {
+        write!(self.0, "M{x:.3} {y:.3}").unwrap();
+    }
+    fn line_to(&mut self, x: f32, y: f32) {
+        write!(self.0, "L{x:.3} {y:.3}").unwrap();
+    }
+    fn quad_to(&mut self, a: f32, b: f32, x: f32, y: f32) {
+        write!(self.0, "Q{a:.3} {b:.3} {x:.3} {y:.3}").unwrap();
+    }
+    fn curve_to(&mut self, a: f32, b: f32, c: f32, d: f32, x: f32, y: f32) {
+        write!(self.0, "C{a:.3} {b:.3} {c:.3} {d:.3} {x:.3} {y:.3}").unwrap();
+    }
+    fn close(&mut self) {
+        self.0.push('Z');
+    }
+}
+
+// Return SVG paths in baseline-relative coordinates with a common capital height.
+fn lettering(fonts: &mut FontContext, family: &str, text: &str, cap: f32) -> Result<(String, f32)> {
+    let mut ctx = LayoutContext::new();
+    let mut builder = ctx.ranged_builder(fonts, text, 1., false);
+    builder.push_default(FontFamily::Source(family.into()));
+    builder.push_default(StyleProperty::FontSize(100.));
+    builder.push_default(StyleProperty::FontWeight(FontWeight::new(WEIGHT)));
+    let mut layout: Layout<()> = builder.build(text);
+    layout.break_all_lines(None);
+    let mut paths = String::new();
+    let mut scale = None;
+    for line in layout.lines() {
+        for item in line.items() {
+            let PositionedLayoutItem::GlyphRun(batch) = item else {
+                continue;
+            };
+            let run = batch.run();
+            let data = run.font();
+            let font = FontRef::from_index(data.data.as_ref(), data.index)?;
+            let coords: Vec<_> = run
+                .normalized_coords()
+                .iter()
+                .map(|v| NormalizedCoord::from_bits(*v))
+                .collect();
+            let size = Size::new(run.font_size());
+            let metrics = font.metrics(size, coords.as_slice());
+            let factor =
+                *scale.get_or_insert(cap / metrics.cap_height.ok_or("font lacks cap height")?);
+            let outlines = font.outline_glyphs();
+            for g in batch.positioned_glyphs() {
+                let outline = outlines.get(GlyphId::new(g.id)).ok_or("missing glyph")?;
+                let mut pen = PathData::default();
+                outline.draw(DrawSettings::unhinted(size, coords.as_slice()), &mut pen)?;
+                write!(
+                    paths,
+                    "<path transform='translate({} {}) scale({factor} -{factor})' d='{}'/>",
+                    g.x * factor,
+                    (g.y - batch.baseline()) * factor,
+                    pen.0
+                )?;
+            }
+        }
+    }
+    Ok((paths, layout.width() * scale.ok_or("empty layout")?))
+}
+fn mark(x: f32, y: f32, height: f32) -> String {
+    let curves = include_str!("../assets/mark-fragment.svg");
+    format!(
+        "<g transform='translate({x} {y}) scale({}) translate(-58 -6)' stroke='currentColor' fill='none' stroke-width='9.19' stroke-linecap='round' stroke-linejoin='round'>{curves}</g>",
+        height / 388.
+    )
+}
+fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &str) -> Result<()> {
+    let svg = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='#161511'><title>{title}</title><style>@media (prefers-color-scheme: dark) {{ :root {{ color: #fff }} }}</style><g id='art' fill='currentColor'>{body}</g></svg>"
+    );
+    let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
+    let mut image = tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
+    // The PNG is the paper proof used in the README and PR.
+    image.fill(tiny_skia::Color::from_rgba8(245, 244, 238, 255));
+    resvg::render(
+        &tree,
+        tiny_skia::Transform::from_scale(2., 2.),
+        &mut image.as_mut(),
+    );
+    image.save_png(dir.join(format!("{name}.png")))?;
+    fs::write(dir.join(format!("{name}.svg")), svg)?;
+    Ok(())
+}
+fn main() -> Result<()> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let out = root.join("../../static/brand");
+    fs::create_dir_all(&out)?;
+    let mut fonts = FontContext::new();
+    let bytes = include_bytes!("../assets/spacegrotesk.ttf").to_vec();
+    if fonts
+        .collection
+        .register_fonts(bytes.into(), None)
+        .is_empty()
+    {
+        return Err("could not register Space Grotesk".into());
+    }
+    let (word, width) = lettering(&mut fonts, "Space Grotesk", "Linebender", 44.)?;
+    let lockup = format!(
+        "{}<g transform='translate(100 81)'>{word}</g>",
+        mark(24., 20., 80.)
+    );
+    export(
+        &out,
+        "lockup",
+        "Linebender",
+        (width + 124.).ceil() as u32,
+        120,
+        &lockup,
+    )?;
+    export(
+        &out,
+        "logomark",
+        "Linebender",
+        256,
+        256,
+        &mark(57.73, 32., 192.),
+    )
+}

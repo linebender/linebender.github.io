@@ -18,6 +18,7 @@
         <meta name="twitter:card" content="summary">
         <meta property="twitter:title" content="{% if page.title %}{{page.title}}{% else %}{{config.title}}{% endif %}">
         <!-- End Jekyll SEO tag -->
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/logomark.svg">
         <link rel="stylesheet" href="/main.css">
         {% if config.generate_feeds %}
         {% for feed_filename in config.feed_filenames %}
@@ -39,7 +40,11 @@
         <header class="site-header" role="banner">
             <div class="wrapper">
                 {% block header %}
-                <a class="site-title" rel="author" href="/">{{config.title}}</a>
+                <a class="site-title" rel="author" href="/" aria-label="{{config.title}}">
+                    <svg width="187" height="48" viewBox="0 0 467 120" aria-hidden="true">
+                        <use href="/brand/lockup.svg#art"></use>
+                    </svg>
+                </a>
                 <nav class="site-nav">
                     <input type="checkbox" id="nav-trigger" class="nav-trigger">
                     <label for="nav-trigger" role="none">

@@ -247,17 +247,30 @@ table td {
 }
 
 .site-title {
-  font-size: 26px;
-  font-weight: 300;
-  line-height: 54px;
-  letter-spacing: -1px;
-  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
   float: left;
 }
 
 .site-title,
 .site-title:visited {
   color: var(--header-color);
+}
+
+@media (forced-colors: active) {
+  .site-title svg {
+    display: none;
+  }
+
+  .site-title::before {
+    content: "";
+    width: 187px;
+    height: 48px;
+    forced-color-adjust: none;
+    background-color: LinkText;
+    mask: url("/brand/lockup.svg") center / contain no-repeat;
+  }
 }
 
 .site-nav {
