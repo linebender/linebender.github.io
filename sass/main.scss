@@ -70,8 +70,10 @@ main {
 
 .contact-button {
   display: inline-block;
-  margin: 0.2em 0.3em;
-  padding: 0.4em 0.9em;
+  margin-inline-start: 0.25em;
+  padding: 0 0.45em;
+  font-size: 0.875rem;
+  line-height: 22px;
   border: 1px solid currentColor;
   border-radius: 0.3em;
 }
