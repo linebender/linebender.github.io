@@ -40,7 +40,11 @@
         <header class="site-header" role="banner">
             <div class="wrapper">
                 {% block header %}
-                <a class="site-title" rel="author" href="/" aria-label="{{config.title}}"></a>
+                <a class="site-title" rel="author" href="/" aria-label="{{config.title}}">
+                    <svg width="187" height="48" viewBox="0 0 467 120" aria-hidden="true">
+                        <use href="/brand/lockup.svg#art"></use>
+                    </svg>
+                </a>
                 <nav class="site-nav">
                     <input type="checkbox" id="nav-trigger" class="nav-trigger">
                     <label for="nav-trigger" role="none">

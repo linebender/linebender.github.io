@@ -253,18 +253,23 @@ table td {
   float: left;
 }
 
-.site-title::before {
-  content: "";
-  width: 187px;
-  height: 48px;
-  background-color: var(--header-color);
-  mask: url("/brand/lockup.svg") center / contain no-repeat;
+.site-title,
+.site-title:visited {
+  color: var(--header-color);
 }
 
 @media (forced-colors: active) {
+  .site-title svg {
+    display: none;
+  }
+
   .site-title::before {
+    content: "";
+    width: 187px;
+    height: 48px;
     forced-color-adjust: none;
     background-color: LinkText;
+    mask: url("/brand/lockup.svg") center / contain no-repeat;
   }
 }
 
