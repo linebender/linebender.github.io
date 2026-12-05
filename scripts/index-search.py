@@ -1,10 +1,11 @@
-"""Build Pagefind's static index and the word list used for spelling suggestions."""
+"""Build Pagefind's static index and vocabulary for matching and spelling suggestions."""
 
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
+import unicodedata
 
 
 class PageWords(HTMLParser):
@@ -28,7 +29,9 @@ class PageWords(HTMLParser):
 
     def handle_data(self, text):
         if self.in_content and not self.skip_text:
-            self.words.update(re.findall(r"\b[a-z][a-z_]{2,}\b", text.lower()))
+            normalized = unicodedata.normalize("NFD", text.lower())
+            normalized = "".join(char for char in normalized if not unicodedata.combining(char))
+            self.words.update(re.findall(r"\b[a-z][a-z_]*\b", normalized))
 
 
 public = Path("public")

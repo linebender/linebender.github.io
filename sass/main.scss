@@ -807,7 +807,7 @@ table td {
 .site-search {
   --pf-text: var(--fg-color);
   --pf-text-secondary: var(--fg-color);
-  --pf-text-muted: var(--fg2-color);
+  --pf-text-muted: var(--list-post-date);
   --pf-background: var(--bg-color);
   --pf-border: var(--border-color);
   --pf-hover: var(--table-row-alt-color);
@@ -816,6 +816,28 @@ table td {
   --pf-skeleton-shine: var(--pf-background);
   --pf-mark: var(--fg-color);
   --pf-outline-focus: var(--anchor-color);
+  --search-suggestion-color: var(--anchor-visited-color);
+
+  @media (prefers-color-scheme: dark) {
+    --search-suggestion-color: var(--anchor-color);
+  }
+
+  #search-status:empty {
+    margin: 0;
+  }
+
+  pagefind-input[hidden] {
+    display: none !important;
+  }
+
+  &.search-unavailable {
+    pagefind-summary,
+    pagefind-results,
+    .pf-error,
+    #suggestion {
+      display: none !important;
+    }
+  }
 
   .pf-modal-close {
     // Pagefind hides this control on wider screens.
@@ -838,7 +860,7 @@ table td {
     border-top: 1px solid var(--pf-border) !important;
   }
 
-  pagefind-modal-body:not(:has(.pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
+  pagefind-modal-body:not(:has(#search-status:not(:empty), .pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
     // Keep the live status region available while the results area is collapsed.
     flex: 0 0 0 !important;
     padding: 0 !important;
@@ -853,7 +875,7 @@ table td {
   #suggestion {
     background: transparent;
     border: 0;
-    color: var(--anchor-color);
+    color: var(--search-suggestion-color);
     cursor: pointer;
     font: inherit;
     padding: 4px 0;

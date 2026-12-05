@@ -9,30 +9,25 @@ function oneEditApart(a, b) {
         (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
 }
 
-function enableSpellingSuggestions(search) {
+function enableSpellingSuggestions(search, { loadVocabulary, matchesVocabulary }) {
     const button = document.querySelector("#suggestion");
-    let vocabulary;
     let suggestion;
     search.on("search", () => { button.hidden = true; });
     search.on("results", async ({ results }) => {
         const query = search.searchTerm;
         if (!query || query.length > 100 || !/^[a-z_ ]+$/i.test(query)) return;
         try {
-            vocabulary ??= fetch("/pagefind/words.txt").then(async response => {
-                if (!response.ok) throw new Error(response.statusText);
-                return (await response.text()).split("\n");
-            });
-            const words = await vocabulary;
-            if (query !== search.searchTerm) return;
+            const words = await loadVocabulary();
+            if (!words || query !== search.searchTerm) return;
             const term = query.trim().toLowerCase();
             const corrected = term.replace(/\b[a-z_]{3,32}\b/g, word => {
                 // Preserve successful prefix searches as the user types.
                 if (words.includes(word) || (results.length && words.some(w => w.startsWith(word)))) {
                     return word;
                 }
-                return words.find(candidate => oneEditApart(word, candidate)) ?? word;
+                return words.find(candidate => candidate.length >= 3 && oneEditApart(word, candidate)) ?? word;
             });
-            if (corrected === term) return;
+            if (corrected === term || !matchesVocabulary(corrected, words)) return;
             const pagefind = await import("/pagefind/pagefind.js");
             const matches = await pagefind.search(corrected);
             if (matches.results.length && query === search.searchTerm) {
@@ -41,13 +36,22 @@ function enableSpellingSuggestions(search) {
                 button.hidden = false;
             }
         } catch {
-            vocabulary = undefined;
+            // An unavailable suggestion should never stop the original search.
         }
     });
     button.addEventListener("click", () => {
         search.triggerSearch(suggestion);
         document.querySelector("pagefind-input").focus();
     });
+}
+
+const status = document.querySelector("#search-status");
+const loadingMessage = "Loading search…";
+const unavailableMessage = "Search is temporarily unavailable.";
+
+function setSearchStatus(message) {
+    status.textContent = message;
+    status.closest(".site-search").classList.toggle("search-unavailable", message === unavailableMessage);
 }
 
 async function loadSearch() {
@@ -59,8 +63,23 @@ async function loadSearch() {
         css.onerror = reject;
     });
     document.head.append(css);
-    await Promise.all([stylesheet, import("/pagefind/pagefind-component-ui.js")]);
-    enableSpellingSuggestions(window.PagefindComponents.getInstanceManager().getInstance());
+    const [backend] = await Promise.all([
+        import("/search-backend/pagefind.js"),
+        stylesheet,
+        import("/pagefind/pagefind-component-ui.js"),
+    ]);
+    const search = window.PagefindComponents.configureInstance("default", {
+        bundlePath: "/search-backend/",
+        onUnavailable(query) {
+            if (query == null || query === search.searchTerm) setSearchStatus(unavailableMessage);
+        },
+    });
+    search.on("error", () => setSearchStatus(unavailableMessage));
+    search.on("search", query => {
+        if (query && status.textContent === unavailableMessage) setSearchStatus("");
+    });
+    enableSpellingSuggestions(search, backend);
+    return search;
 }
 
 const modal = document.querySelector("pagefind-modal");
@@ -103,10 +122,10 @@ if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function"
         openSearch();
     });
 } else if (!modal) {
-    const status = document.querySelector("#search-status");
-    status.hidden = false;
-    status.textContent = "Loading search…";
-    loadSearch().then(() => { status.hidden = true; }).catch(() => {
-        status.textContent = "Search is temporarily unavailable.";
-    });
+    setSearchStatus(loadingMessage);
+    loadSearch().then(async search => {
+        document.querySelector("pagefind-input").hidden = false;
+        await search.triggerLoad();
+        if (status.textContent === loadingMessage) setSearchStatus("");
+    }).catch(() => setSearchStatus(unavailableMessage));
 }
