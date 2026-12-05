@@ -25,6 +25,7 @@
         <link type="application/atom+xml" rel="alternate" href="/{{feed_filename}}" title="{{config.title}}">
         {% endfor %}
         {% endif %}
+        {% block extra_head %}{% endblock extra_head %}
         <!-- mathjax support -->
         <script>
             MathJax = {
@@ -61,13 +62,14 @@
                         <a class="page-link" href="/about">About</a>
                         <a class="page-link" href="/blog">Blog</a>
                         <a class="page-link" href="/wiki">Wiki</a>
+                        <a class="page-link" href="/search/">Search</a>
                         {% endblock navlinks %}
                     </div>
                 </nav>
                 {% endblock header %}
             </div>
         </header>
-        <main class="page-content" aria-label="Content">
+        <main class="page-content" aria-label="Content" {% block search_scope %}data-pagefind-body{% endblock search_scope %}>
             <div class="wrapper">
                 {% block content %}
                 {% endblock content %}

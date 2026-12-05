@@ -31,10 +31,18 @@ jobs:
         # builds only the crates that declare a cdylib, leaving native tools in
         # this workspace alone, and writes into static/ for zola to pick up.
         run: ./build.sh --release --locked
-      - name: build_and_deploy
-        # Also update in README.md and ./check.yml
-        uses: shalzz/zola-deploy-action@v0.20.0
-        env:
-          # Target branch
-          PAGES_BRANCH: gh-pages
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: install Zola
+        uses: taiki-e/install-action@v2
+        with:
+          # Also update in README.md and the other website build workflow.
+          tool: zola@0.20.0
+      - name: build site
+        run: zola build
+      - name: index site
+        run: python3 scripts/index-search.py
+      - name: publish site
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          force_orphan: true

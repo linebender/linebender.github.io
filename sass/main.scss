@@ -771,3 +771,24 @@ table td {
 .list-post-title {
   font-size: 120%;
 }
+
+.site-search {
+  --pf-text: var(--fg-color);
+  --pf-text-secondary: var(--fg-color);
+  --pf-text-muted: var(--fg2-color);
+  --pf-background: var(--bg-color);
+  --pf-border: var(--border-color);
+  --pf-hover: var(--table-row-alt-color);
+  --pf-mark: var(--fg-color);
+  --pf-outline-focus: var(--anchor-color);
+
+  #suggestion {
+    background: transparent;
+    border: 0;
+    color: var(--anchor-color);
+    cursor: pointer;
+    font: inherit;
+    padding: 4px 0;
+    text-decoration: underline;
+  }
+}
