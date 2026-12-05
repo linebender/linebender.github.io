@@ -904,3 +904,10 @@ table td {
 pagefind-modal:not(:defined) {
   display: none;
 }
+
+body > [data-pagefind-announcer] {
+  // Keep the hidden live regions from overflowing the bottom of short pages.
+  position: fixed;
+  top: 0;
+  left: 0;
+}
