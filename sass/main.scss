@@ -835,14 +835,14 @@ table td {
   }
 
   pagefind-modal-body {
-    border-top: 1px solid var(--pf-border);
+    border-top: 1px solid var(--pf-border) !important;
   }
 
   pagefind-modal-body:not(:has(.pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
     // Keep the live status region available while the results area is collapsed.
     flex: 0 0 0 !important;
     padding: 0 !important;
-    border-top: 0;
+    border-top: 0 !important;
     overflow: hidden !important;
 
     + pagefind-modal-footer {
