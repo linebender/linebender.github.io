@@ -64,7 +64,13 @@
                         <a class="page-link" href="/wiki">Wiki</a>
                         {% endblock navlinks %}
                     </div>
-                    <a class="search-link" href="/search/">Search</a>
+                    <a class="search-link" href="/search/" aria-label="Search" title="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </a>
                 </nav>
                 {% endblock header %}
             </div>

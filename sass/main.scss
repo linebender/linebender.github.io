@@ -301,7 +301,18 @@ table td {
 }
 
 .site-nav .search-link {
-  margin-left: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 12px;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+.site-nav .search-link:hover {
+  background-color: var(--table-row-alt-color);
 }
 
 @media screen and (max-width: 600px) {
@@ -362,9 +373,6 @@ table td {
     position: absolute;
     top: 0;
     right: 44px;
-    display: flex;
-    align-items: center;
-    min-height: 36px;
     margin-left: 0;
   }
 }
@@ -804,6 +812,22 @@ table td {
   .pf-modal-close {
     // Pagefind hides this control on wider screens.
     display: flex !important;
+  }
+
+  .pf-input-clear {
+    display: none !important;
+  }
+
+  .pf-input {
+    padding-inline-end: 12px !important;
+  }
+
+  pagefind-modal-body:not(:has(.pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
+    display: none !important;
+
+    + pagefind-modal-footer {
+      border-top: 0 !important;
+    }
   }
 
   #suggestion {
