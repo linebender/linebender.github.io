@@ -20,17 +20,8 @@ export function matchesVocabulary(query, words) {
 
 // Pagefind Component UI uses this factory from its configured bundle path.
 export function createInstance({ onUnavailable, ...options }) {
-    const metaCacheTag = String(Date.now());
-    // Check the entry before Pagefind starts its background initialization.
-    const index = Promise.all([
-        import("/pagefind/pagefind.js"),
-        fetch(`/pagefind/pagefind-entry.json?ts=${metaCacheTag}`),
-    ]).then(async ([pagefind, entry]) => {
-        if (!entry.ok || !(await entry.json()).languages) {
-            throw new Error("Search index entry is unavailable");
-        }
-        return pagefind.createInstance({ ...options, metaCacheTag });
-    });
+    const index = import("/pagefind/pagefind.js").then(pagefind => pagefind.createInstance(options));
+    let latestSearch = 0;
     return {
         async filters() {
             try {
@@ -41,16 +32,26 @@ export function createInstance({ onUnavailable, ...options }) {
             }
         },
         async search(query, searchOptions) {
+            const searchId = ++latestSearch;
+            const reportFailure = () => {
+                if (searchId === latestSearch) onUnavailable(query);
+            };
             try {
                 const matches = await (await index).search(query, searchOptions);
-                if (!query || !matches?.results.length || /^\s*".+"\s*$/.test(query)) return matches;
-
-                // Pagefind can fall back to an indexed word shorter than the query token.
-                const words = await loadVocabulary();
-                if (!words || matchesVocabulary(query, words)) return matches;
-                return { ...matches, results: [], unfilteredResultCount: 0 };
+                for (const result of matches?.results ?? []) {
+                    const loadData = result.data;
+                    result.data = async () => {
+                        try {
+                            return await loadData();
+                        } catch (error) {
+                            reportFailure();
+                            throw error;
+                        }
+                    };
+                }
+                return matches;
             } catch {
-                onUnavailable(query);
+                reportFailure();
                 return null;
             }
         },

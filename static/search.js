@@ -74,8 +74,8 @@ async function loadSearch() {
         },
     });
     search.on("error", () => setSearchStatus(unavailableMessage));
-    search.on("search", query => {
-        if (query && status.textContent === unavailableMessage) setSearchStatus("");
+    search.on("search", () => {
+        if (status.textContent === unavailableMessage) setSearchStatus("");
     });
     enableSpellingSuggestions(search, backend);
 }
