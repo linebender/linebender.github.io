@@ -315,6 +315,11 @@ table td {
   background-color: var(--table-row-alt-color);
 }
 
+.site-nav .search-link:focus-visible {
+  outline: 2px solid var(--anchor-color);
+  outline-offset: 2px;
+}
+
 @media screen and (max-width: 600px) {
   .site-nav {
     position: absolute;
@@ -822,11 +827,23 @@ table td {
     padding-inline-end: 12px !important;
   }
 
+  pagefind-modal-header {
+    border-bottom: 0 !important;
+  }
+
+  pagefind-modal-body {
+    border-top: 1px solid var(--pf-border);
+  }
+
   pagefind-modal-body:not(:has(.pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
-    display: none !important;
+    // Keep the live status region available while the results area is collapsed.
+    flex: 0 0 0 !important;
+    padding: 0 !important;
+    border-top: 0;
+    overflow: hidden !important;
 
     + pagefind-modal-footer {
-      border-top: 0 !important;
+      display: none !important;
     }
   }
 

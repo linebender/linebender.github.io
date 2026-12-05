@@ -67,19 +67,31 @@ const modal = document.querySelector("pagefind-modal");
 const link = document.querySelector(".search-link");
 
 if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function") {
+    link.setAttribute("role", "button");
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
 
     let ready;
     function openSearch() {
         ready ??= loadSearch();
-        ready.then(() => modal.open()).catch(() => location.assign(link.href));
+        ready.then(() => {
+            if (modal.isOpen) return;
+            if (document.activeElement === document.body) link.focus({ preventScroll: true });
+            modal.open();
+        }).catch(() => location.assign(link.href));
     }
 
     link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
+        link.focus({ preventScroll: true });
         openSearch();
+    });
+
+    link.addEventListener("keydown", event => {
+        if (event.key !== " ") return;
+        event.preventDefault();
+        if (!event.repeat) link.click();
     });
 
     document.addEventListener("keydown", event => {
