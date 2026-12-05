@@ -46,7 +46,6 @@ function enableSpellingSuggestions(search, { loadVocabulary, matchesVocabulary }
 }
 
 const status = document.querySelector("#search-status");
-const loadingMessage = "Loading search…";
 const unavailableMessage = "Search is temporarily unavailable.";
 
 function setSearchStatus(message) {
@@ -79,39 +78,33 @@ async function loadSearch() {
         if (query && status.textContent === unavailableMessage) setSearchStatus("");
     });
     enableSpellingSuggestions(search, backend);
-    return search;
 }
 
 const modal = document.querySelector("pagefind-modal");
-const link = document.querySelector(".search-link");
+const headerTrigger = document.querySelector(".search-toggle");
 
 if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function") {
-    link.setAttribute("role", "button");
-    link.setAttribute("aria-haspopup", "dialog");
-    link.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
-
     let ready;
-    function openSearch() {
-        ready ??= loadSearch();
-        ready.then(() => {
+    async function openSearch() {
+        try {
+            ready ??= loadSearch();
+            await ready;
             if (modal.isOpen) return;
-            if (document.activeElement === document.body) link.focus({ preventScroll: true });
+            if (document.activeElement === document.body) headerTrigger.focus({ preventScroll: true });
             modal.open();
-        }).catch(() => location.assign(link.href));
+        } catch {
+            document.querySelector("#search-load-error").textContent = unavailableMessage;
+        }
     }
 
-    link.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        link.focus({ preventScroll: true });
-        openSearch();
-    });
-
-    link.addEventListener("keydown", event => {
-        if (event.key !== " ") return;
-        event.preventDefault();
-        if (!event.repeat) link.click();
-    });
+    for (const trigger of document.querySelectorAll("[data-search-trigger]")) {
+        trigger.addEventListener("click", () => {
+            trigger.focus({ preventScroll: true });
+            openSearch();
+        });
+    }
+    headerTrigger.hidden = false;
+    document.querySelector("#not-found-search")?.removeAttribute("hidden");
 
     document.addEventListener("keydown", event => {
         if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return;
@@ -121,11 +114,4 @@ if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function"
         event.preventDefault();
         openSearch();
     });
-} else if (!modal) {
-    setSearchStatus(loadingMessage);
-    loadSearch().then(async search => {
-        document.querySelector("pagefind-input").hidden = false;
-        await search.triggerLoad();
-        if (status.textContent === loadingMessage) setSearchStatus("");
-    }).catch(() => setSearchStatus(unavailableMessage));
 }
