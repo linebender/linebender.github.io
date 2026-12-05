@@ -811,6 +811,9 @@ table td {
   --pf-background: var(--bg-color);
   --pf-border: var(--border-color);
   --pf-hover: var(--table-row-alt-color);
+  // Pagefind uses this loading color for the keyboard-selected result too.
+  --pf-skeleton: var(--pf-hover);
+  --pf-skeleton-shine: var(--pf-background);
   --pf-mark: var(--fg-color);
   --pf-outline-focus: var(--anchor-color);
 
