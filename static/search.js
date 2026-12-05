@@ -103,9 +103,10 @@ if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function"
         openSearch();
     });
 } else if (!modal) {
-    const status = document.querySelector("#search-unavailable");
+    const status = document.querySelector("#search-status");
+    status.hidden = false;
     status.textContent = "Loading search…";
     loadSearch().then(() => { status.hidden = true; }).catch(() => {
-        status.textContent = "The search index is unavailable.";
+        status.textContent = "Search is temporarily unavailable.";
     });
 }

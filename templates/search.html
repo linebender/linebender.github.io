@@ -6,7 +6,8 @@
 {% block content %}
 <h1>{{ page.title }}</h1>
 <div class="site-search">
-    <p id="search-unavailable">Search requires JavaScript and a built search index.</p>
+    <noscript><p>Enable JavaScript to use search.</p></noscript>
+    <p id="search-status" role="status" hidden></p>
     <pagefind-input placeholder="Search Linebender"></pagefind-input>
     <pagefind-summary></pagefind-summary>
     <div aria-live="polite"><button type="button" id="suggestion" hidden></button></div>
