@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found - {{ config.title }}{% endblock title %}
+{% block search_scope %}data-pagefind-ignore="all"{% endblock search_scope %}
+
+{% block content %}
+<h1>404 · Page not found</h1>
+<p>This page doesn’t exist or may have moved.</p>
+<p>You can
+    <span id="not-found-search" hidden><button type="button" class="search-inline" data-search-trigger
+        aria-haspopup="dialog">try searching</button> or </span><a href="/blog/">browse every post</a>.
+</p>
+{% endblock content %}

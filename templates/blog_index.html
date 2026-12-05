@@ -2,7 +2,7 @@
 
 {% block content %}
 {{ section.content | safe }}
-<ul class="blog-list">
+<ul class="blog-list" data-pagefind-meta="title:{{ section.title }}">
     {% for page in section.pages %}
     <li>
         <div><a class="list-post-title" href="{{ page.permalink | safe }}">{{ page.title }}</a></div>

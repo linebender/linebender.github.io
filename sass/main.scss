@@ -286,13 +286,46 @@ table td {
   display: none;
 }
 
-.site-nav .page-link {
+.site-nav .trigger {
+  display: inline;
+}
+
+.site-nav .page-link,
+.site-nav .search-toggle {
   color: var(--fg-color);
   line-height: 1.5;
 }
 
 .site-nav .page-link:not(:last-child) {
   margin-right: 20px;
+}
+
+.site-nav .search-toggle {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 12px;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+.site-nav .search-toggle:not([hidden]) {
+  display: inline-flex;
+}
+
+.site-nav .search-toggle:hover {
+  background-color: var(--table-row-alt-color);
+}
+
+.site-nav .search-toggle:focus-visible,
+.search-inline:focus-visible {
+  outline: 2px solid var(--anchor-color);
+  outline-offset: 2px;
 }
 
 @media screen and (max-width: 600px) {
@@ -347,6 +380,13 @@ table td {
 
   .site-nav .page-link:not(:last-child) {
     margin-right: 0;
+  }
+
+  .site-nav .search-toggle {
+    position: absolute;
+    top: 0;
+    right: 44px;
+    margin-left: 0;
   }
 }
 
@@ -770,4 +810,104 @@ table td {
 
 .list-post-title {
   font-size: 120%;
+}
+
+.search-inline {
+  background: transparent;
+  border: 0;
+  color: var(--anchor-color);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+#search-load-error:empty {
+  margin: 0;
+}
+
+.site-search {
+  --pf-text: var(--fg-color);
+  --pf-text-secondary: var(--fg-color);
+  --pf-text-muted: var(--list-post-date);
+  --pf-background: var(--bg-color);
+  --pf-border: var(--border-color);
+  --pf-hover: var(--table-row-alt-color);
+  // Pagefind uses this loading color for the keyboard-selected result too.
+  --pf-skeleton: var(--pf-hover);
+  --pf-skeleton-shine: var(--pf-background);
+  --pf-mark: var(--fg-color);
+  --pf-outline-focus: var(--anchor-color);
+  --search-suggestion-color: var(--anchor-visited-color);
+
+  @media (prefers-color-scheme: dark) {
+    --search-suggestion-color: var(--anchor-color);
+  }
+
+  #search-status:empty {
+    margin: 0;
+  }
+
+  &.search-unavailable {
+    pagefind-summary,
+    pagefind-results,
+    .pf-error,
+    #suggestion {
+      display: none !important;
+    }
+  }
+
+  .pf-modal-close {
+    // Pagefind hides this control on wider screens.
+    display: flex !important;
+  }
+
+  .pf-input-clear {
+    display: none !important;
+  }
+
+  .pf-input {
+    padding-inline-end: 12px !important;
+  }
+
+  pagefind-modal-header {
+    border-bottom: 0 !important;
+  }
+
+  pagefind-modal-body {
+    border-top: 1px solid var(--pf-border) !important;
+  }
+
+  pagefind-modal-body:not(:has(#search-status:not(:empty), .pf-summary:not(:empty), .pf-results:not(:empty), .pf-error, #suggestion:not([hidden]))) {
+    // Keep the live status region available while the results area is collapsed.
+    flex: 0 0 0 !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    overflow: hidden !important;
+
+    + pagefind-modal-footer {
+      display: none !important;
+    }
+  }
+
+  #suggestion {
+    background: transparent;
+    border: 0;
+    color: var(--search-suggestion-color);
+    cursor: pointer;
+    font: inherit;
+    padding: 4px 0;
+    text-decoration: underline;
+  }
+}
+
+pagefind-modal:not(:defined) {
+  display: none;
+}
+
+body > [data-pagefind-announcer] {
+  // Keep the hidden live regions from overflowing the bottom of short pages.
+  position: fixed;
+  top: 0;
+  left: 0;
 }
