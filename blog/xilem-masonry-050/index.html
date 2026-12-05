@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Begin Jekyll SEO tag v2.8.0 -->
+        <title>Xilem 0.5.0 and Masonry 0.5.0 release - Linebender</title>
+        <meta name="generator" content="Zola v0.17.2">
+        <meta property="og:title" content="Xilem 0.5.0 and Masonry 0.5.0 release">
+        <meta property="og:locale" content="en_US">
+        <meta name="description" content="Xilem 0.5.0 and Masonry 0.5.0 release">
+        <meta property="og:description"
+            content="Xilem 0.5.0 and Masonry 0.5.0 release">
+        <meta property="og:site_name" content="Linebender">
+        <meta property="og:type" content="website">
+        <meta name="twitter:card" content="summary">
+        <meta property="twitter:title" content="Xilem 0.5.0 and Masonry 0.5.0 release">
+        <!-- End Jekyll SEO tag -->
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/logomark.svg">
+        <link rel="stylesheet" href="/main.css">
+        
+        
+        <link type="application/atom+xml" rel="alternate" href="/atom.xml" title="Linebender">
+        
+        
+        <!-- mathjax support -->
+        <script>
+            MathJax = {
+                tex: {
+                    inlineMath: [['$', '$']]
+                }
+            };
+        </script>
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </head>
+
+    <body cz-shortcut-listen="true">
+        <header class="site-header" role="banner">
+            <div class="wrapper">
+                
+                <a class="site-title" rel="author" href="/" aria-label="Linebender">
+                    <svg width="187" height="48" viewBox="0 0 467 120" aria-hidden="true">
+                        <use href="/brand/lockup.svg#art"></use>
+                    </svg>
+                </a>
+                <nav class="site-nav">
+                    <input type="checkbox" id="nav-trigger" class="nav-trigger">
+                    <label for="nav-trigger" role="none">
+                        <span class="menu-icon">
+                            <svg viewBox="0 0 18 15" width="18px" height="15px">
+                                <path
+                                    d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z">
+                                </path>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="trigger">
+                        
+                        <a class="page-link" href="/about">About</a>
+                        <a class="page-link" href="/blog">Blog</a>
+                        <a class="page-link" href="/wiki">Wiki</a>
+                        
+                    </div>
+                </nav>
+                
+            </div>
+        </header>
+        <main class="page-content" aria-label="Content">
+            <div class="wrapper">
+                
+<h1>Xilem 0.5.0 and Masonry 0.5.0 release</h1>
+<h3>Olivier Faure, December 3, 2026</h3>
+<p>We have released <a href="https://crates.io/crates/xilem/0.5.0">Xilem v0.5.0</a> and <a href="https://crates.io/crates/masonry/0.5.0">Masonry v0.5.0</a>.</p>
+<p>Masonry is the widget system developed by Linebender. It provides a non-opinionated retained widget tree, designed as a base layer for high-level GUI frameworks.</p>
+<p>Xilem is our flagship GUI project, inspired by SwiftUI, which uses Masonry for its widgets. It lets you build user interfaces declaratively by composing lightweight views together, and will diff them to provide minimal updates to a retained layer.</p>
+<h2 id="notable-changes">Notable changes</h2>
+<p>This is a transitory release, with lots of small quality-of-life improvements.
+We expect to make a more impactful release before the end of the year.</p>
+<h3 id="subwindows">Subwindows</h3>
+<p>Masonry now has "subwindows", which are graphical elements that display on top of everything else in the UI.</p>
+<p>Subwindows can be persistent, or they can be "attached" to a widget, in which case they disappear when the widget does.</p>
+<p>Current built-in subwindows include <code>Selector</code> for multi-options menus and <code>Tooltip</code> for hover tooltips. Tooltips are small text boxes by default, but Masonry provides the components to make anything into a tooltip.</p>
+<p><img src="https://linebender.org/blog/xilem-masonry-050/screenshot_menu.png" alt="Screenshot of Selector subwindow" /></p>
+<p><img src="https://linebender.org/blog/xilem-masonry-050/screenshot_tooltip.png" alt="Screenshot of Tooltip subwindow" /></p>
+<h3 id="property-cascading">Property cascading</h3>
+<p>We've added a basic property cascading system, based on a new <code>PropertyStack</code> type.</p>
+<p>Property cascading lets you set up a theme so that a widget has certain properties (e.g. a certain background color) by default, and a different properties when the widget is hovered, focused, clicked, etc.</p>
+<p>While Masonry doesn't have a proper Light/Dark mode system yet, property cascading also lets you emulate one.</p>
+<h3 id="new-layout-system">New layout system</h3>
+<p>Masonry has a new layout system, which works closer to CSS engines and gets us better compliance with the specs for Flex and Grid containers.</p>
+<p>Widgets can now specify size constraints, and users can specify properties for widgets to force them to be a certain size.</p>
+<p>The new system also reads some properties from all widgets by default such as background color, padding and corner radius, so that most widgets can display a background by default.</p>
+<h3 id="masonry-testing-uses-vello-cpu">Masonry Testing uses Vello CPU</h3>
+<p>Masonry's testing harness now uses Vello CPU as its renderer. This has two major impacts:</p>
+<ul>
+<li>Screenshot tests run much, <em>much</em> faster without the need to set up a WGPU context every time.</li>
+<li>Screenshot tests are deterministic, and the screenshot tolerance parameter has been removed.</li>
+</ul>
+<h3 id="gallery-example">Gallery example</h3>
+<p>Masonry has a new gallery example which showcases our different widgets.</p>
+<p><img src="https://linebender.org/blog/xilem-masonry-050/screenshot_gallery.png" alt="Screenshot of widget gallery" /></p>
+<h2 id="changelog">Changelog</h2>
+<h3 id="xilem">Xilem</h3>
+<ul>
+<li><a href="https://github.com/linebender/xilem/pull/1868">#1868</a> fix(xilem_masonry): insert ZStack elements at splice index (@Hobr)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1822">#1822</a> xilem: WindowView::with_default_properties for runtime theme swap (@mark-ik)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1830">#1830</a> Adds initial Linux-specific window attributes (@crutchcorn)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1831">#1831</a> Apply default font to fix number rendering in fontconfig environments (@crutchcorn)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1801">#1801</a> docs: document running Android examples with cargo-apk (@SAY-5)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1783">#1783</a> feat: <code>app.with_on_start()</code> function (@l0uisgrange)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1782">#1782</a> feat: <code>WindowOptions</code> for macOS (@l0uisgrange)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1772">#1772</a> feat: <code>label()</code> letter/word spacing (@l0uisgrange)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1776">#1776</a> Add option to set default base color to Xilem apps (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1683">#1683</a> Check keep_running after Action state mutations (@backkem)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1673">#1673</a> Expose some Label widget options from Label view (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1672">#1672</a> Expose Portal widget options form Portal view (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1644">#1644</a> xilem_web: Pass <code>State</code> to <code>after_build</code> and <code>after_rebuild</code> methods (@flosse)</li>
+<li><a href="https://github.com/linebender/xilem/pull/780">#780</a> xilem_web: Add open and save file example (@flosse)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1520">#1520</a> Fix Portal view internals (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1503">#1503</a> Split off code into new <code>xilem_masonry</code> crate (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1507">#1507</a> Write guidelines for writing Xilem doc examples (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1488">#1488</a> Rename map_message to map_message_result and add some documentation. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1500">#1500</a> Remove <code>ViewCtx::state_changed</code> (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1505">#1505</a> Accept state in initializer of <code>task</code> view of Xilem (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1486">#1486</a> Remove unused <code>AsyncCtx</code> and <code>PhantomView</code> traits (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1479">#1479</a> Use <code>SystemUi</code> for labels in Xilem by default (@DJMcNab)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1476">#1476</a> Use random view ids for more views (@DJMcNab)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1470">#1470</a> Rename MessageContext to MessageCtx (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1471">#1471</a> Lift common <code>View</code> wrappers to xilem-core (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1443">#1443</a> Add Xilem controls to edit text views' size. (@PoignardAzur)</li>
+</ul>
+<h3 id="masonry">Masonry</h3>
+<ul>
+<li><a href="https://github.com/linebender/xilem/pull/1895">#1895</a> Add RenderRootSignal::UnhandledTextEvent - #1895 (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1894">#1894</a> Add scene validation to paint pass (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1889">#1889</a> Add Masonry tooltip events (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1888">#1888</a> Remove PaintLayerMode and LayerCollector (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1884">#1884</a> Have TestHarness methods use WidgetTag instead of WidgetId (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1880">#1880</a> Add SubwindowId type (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1873">#1873</a> Fix Selector menu to use attached subwindows (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1854">#1854</a> masonry: Add <code>RenderRoot::scale_factor</code> and wire up scale factor in <code>TestHarness</code> (@tomcur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1853">#1853</a> masonry: Fix crash when adding children during pointer event handling (@tomcur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1839">#1839</a> Remove screenshot tolerance from tests (@Una539)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1832">#1832</a> Fix TextInput placeholder invisible to assistive technologies (@Stasshe)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1821">#1821</a> masonry: allow swapping tree-wide default properties at runtime (@mark-ik)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1798">#1798</a> MacOS: Present next frame in single CATransaction when resized from bottom left (@noelgbl)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1806">#1806</a> Remove <code>ComposeCtx::needs_compose</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1804">#1804</a> Make scale factor more widely accessible. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1807">#1807</a> Remove <code>Ctx::window_origin</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1808">#1808</a> Rename <code>WidgetState::paint_insets</code> to <code>paint_box_insets</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1773">#1773</a> Make Scrollbar auto-hideable (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1791">#1791</a> Add <code>Rect</code> support for <code>ObjectFit::affine</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1771">#1771</a> Make Scrollbar collapse when not hovered (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1769">#1769</a> Fix Parley glyph y-offset rendering (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1762">#1762</a> Add TestHarness::redraw method (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1763">#1763</a> Change TestHarness's window_size argument to be PhysicalSize (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1739">#1739</a> Switch masonry_testing to using vello_cpu and tweak screenshot defaults (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1743">#1743</a> Add <code>NewWidget::with_erased_tag()</code> method (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1706">#1706</a> Add <code>Pagination</code> widget. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1551">#1551</a> Fix jittering during window resize on MacOS for WGPU/Metal (@noelgbl)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1697">#1697</a> radio button: Don't stroke the border twice (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1690">#1690</a> Add <code>LayoutCtx::child_is_stashed</code> method (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1677">#1677</a> Add <code>action</code> pass. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1676">#1676</a> Add <code>Svg</code> widget. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1668">#1668</a> Use PropertySet type in more places (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1678">#1678</a> Use glob imports in <code>theme.rs</code> (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1671">#1671</a> Improve baseline support across all widgets. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1591">#1591</a> Add Selector layer (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1675">#1675</a> Make <code>ObjectFit</code> more generally useful and fix <code>MinContent</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1663">#1663</a> Add concept of "attached layers" to Masonry (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1674">#1674</a> Fix alignment of oversized children. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1670">#1670</a> Fix Slider widget not working with non-mouse pointers (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1654">#1654</a> Add <code>StepInput</code> widget. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1659">#1659</a> Add <code>Widget::propagates_pointer_interaction</code> method. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1665">#1665</a> Improve <code>Label</code> text layout caching. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1661">#1661</a> Add <code>Update::FontsChanged</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1660">#1660</a> Add CollapsePanel and DisclosureButton widgets (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1647">#1647</a> Give focus to TextArea when clicking TextInput padding (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1648">#1648</a> Allow bubbling of events targeting disabled widgets. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1641">#1641</a> Add <code>Divider</code> widget. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1607">#1607</a> Implement borders in Masonry Core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1593">#1593</a> Implement <code>Background</code> in Masonry Core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1606">#1606</a> Implement <code>Padding</code> in Masonry Core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1630">#1630</a> Add an initial widget gallery for Masonry (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1632">#1632</a> Add <code>TestHarness::print_render_snapshot()</code> method (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1633">#1633</a> Add <code>TestHarness::accessibility_click_on()</code> method (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1622">#1622</a> Redefine <code>WidgetState::paint_rect</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1619">#1619</a> Remove <code>WidgetState::layout_rect</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1615">#1615</a> Fix scrolling a nested child into view. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1618">#1618</a> Fix various widget baselines. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1616">#1616</a> Simplify <code>Flex</code> baseline calculation. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1617">#1617</a> Fix baseline pixel snapping. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1596">#1596</a> masonry: add keyboard + accessibility scrolling for Portal/ScrollBar (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1608">#1608</a> masonry: improve Slider accessibility metadata (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1604">#1604</a> masonry_winit: Remove window ID from on_wgpu_ready (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1595">#1595</a> Add <code>Property::matches</code> method. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1600">#1600</a> masonry_winit: allow configuring WGPU device request (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1590">#1590</a> Implement <code>BoxShadow</code> in Masonry Core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1586">#1586</a> masonry_winit: add AppDriver::on_wgpu_ready callback (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1587">#1587</a> Fix <code>Portal</code> scrollbar rendering. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1541">#1541</a> Add Tooltip layer (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1584">#1584</a> Add <code>NewWidget::new_with</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1580">#1580</a> Fix <code>Split</code> bar area. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1583">#1583</a> Disable pointer scroll in <code>Portal</code> when constrained. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1564">#1564</a> Add <code>Sanitize</code> util trait. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1571">#1571</a> Make <code>WidgetId::next()</code> private and remove most uses. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1568">#1568</a> Add fallback when creating ClipboardContext (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1559">#1559</a> Add runtime benchmark to Masonry (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1558">#1558</a> Add Masonry logo (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1529">#1529</a> Refactor <code>WidgetTag</code> code and add <code>WidgetTag::unique</code>. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1526">#1526</a> Implement <code>Into&lt;BrushRef&gt;</code> for <code>BorderColor</code>. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1513">#1513</a> Add <code>WidgetMut::id</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1502">#1502</a> Add <code>swap_children</code> to collection widgets. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1494">#1494</a> Add efficient child replacement methods to widgets. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1454">#1454</a> Add test_property_set (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1449">#1449</a> Add root padding parameter to TestHarness (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1441">#1441</a> masonry: Use <code>ui-events</code> from <code>masonry_core</code> (@waywardmonkeys)</li>
+</ul>
+<h3 id="masonry-and-xilem">Masonry and Xilem</h3>
+<ul>
+<li><a href="https://github.com/linebender/xilem/pull/1892">#1892</a> Remove VariableLabel (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1890">#1890</a> Add widget timers to Masonry and use them for delayed UI behavior (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1870">#1870</a> Rename concept of Layer to Subwindow (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1842">#1842</a> feat(masonry): property stack mutations (@tonymushah)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1826">#1826</a> feat: emit TextAction::Cancelled on Escape key press and expose on_escape callback for TextInput (@phamsongnewl)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1796">#1796</a> Migrate VirtualScroll onto <code>understory_virtual_list</code> (@RagibHasin)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1788">#1788</a> Migrate all logical pixel <code>Property</code> values to <code>Length</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1787">#1787</a> Change widget local coordinates to logical pixels. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1764">#1764</a> Rename HasProperty to UsesProperty (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1742">#1742</a> Add a bunch of Debug impls (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1729">#1729</a> Move changed_properties from Masonry to Xilem (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1712">#1712</a> Refactor NewWidget constructors (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1708">#1708</a> Add Xilem view for <code>Svg</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1709">#1709</a> Add Xilem view for <code>CollapsePanel</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1691">#1691</a> Refactor properties to implement cascading (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1707">#1707</a> Add Xilem view for <code>Divider</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1696">#1696</a> masonry: author paint with <code>imaging</code> <code>Painter</code> instead of <code>vello::Scene</code> (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1662">#1662</a> Add radio buttons (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1667">#1667</a> Rename "Properties" to "PropertySet" (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1635">#1635</a> masonry: badges + badged overlays (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1651">#1651</a> Refactor how Xilem handles async actions (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1655">#1655</a> Add <code>decorative</code> option for Images with no accessibility node (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1652">#1652</a> Implement From for all enum types on <code>Background</code> (@MSILycanthropy)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1645">#1645</a> Implement <code>Clone</code> for <code>Properties</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1636">#1636</a> Implement border and padding layout in Masonry Core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1611">#1611</a> masonry: add Switch widget (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1602">#1602</a> masonry: improve Split interaction + add playground example (@waywardmonkeys)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1588">#1588</a> Move generic box properties to core. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1579">#1579</a> Remove pixel rounding from <code>Split</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1578">#1578</a> Clean up <code>Split</code> widget. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1560">#1560</a> Add a new layout system. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1565">#1565</a> Move <code>Length</code> and <code>AsUnit</code> to <code>masonry_core</code>. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1519">#1519</a> Add Canvas widget (@Philipp-M)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1534">#1534</a> Have Masonry import <code>kurbo::Axis</code>. (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1527">#1527</a> Add <code>Gap</code> property to <code>Flex</code> and <code>Grid</code> (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1528">#1528</a> Add alt-text to Image widget (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1510">#1510</a> Add <code>CollectionWidget</code> and implement it for collection widgets. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1504">#1504</a> Fix <code>TextInput</code> placeholder text alignment (@eliheuer)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1497">#1497</a> Standardize widget child management methods. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1492">#1492</a> Create FocusedBorderColor property (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1493">#1493</a> Allow replacing children in all widgets. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1491">#1491</a> Remove duplicate flag updates. (@xStrom)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1482">#1482</a> Add <code>Passthrough</code> widget and use it for Xilem <code>AnyView</code> (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1440">#1440</a> Resize observer, for getting an update when the size of a widget changes (@DJMcNab)</li>
+</ul>
+<h3 id="tree-arena">Tree Arena</h3>
+<ul>
+<li><a href="https://github.com/linebender/xilem/pull/1834">#1834</a> tree_arena: make the crate no_std + alloc (@goyox86)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1754">#1754</a> Edit tree_arena code to better unify safe and unsafe version (@PoignardAzur)</li>
+<li><a href="https://github.com/linebender/xilem/pull/1468">#1468</a> tree_arena: Support reparenting of root nodes (@no-materials)</li>
+</ul>
+
+
+            </div>
+        </main>
+        <footer class="site-footer h-card">
+            <div class="wrapper">
+                
+                <h2 class="footer-heading">Linebender</h2>
+                <div class="footer-col-wrapper">
+                    <div class="footer-col footer-col-1">
+                        <ul class="contact-list">
+                            <li class="p-name">Linebender</li>
+                            <li><a class="u-email" href="mailto:raph@levien.com">raph@levien.com</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col footer-col-2">
+                        <ul class="social-media-list">
+                            <li><a href="https://github.com/linebender">
+                                <svg class="svg-icon" role="none">
+                                    <use xlink:href="/minima-social-icons.svg#github"></use>
+                                </svg>
+                                <span class="username">linebender</span>
+                            </a></li>
+                            <li><a href="https://xi.zulipchat.com/" aria-label="xi on Zulip">
+                                <svg class="svg-icon" aria-hidden="true">
+                                    <use xlink:href="/minima-social-icons.svg#zulip"></use>
+                                </svg>
+                                <span class="username">xi</span>
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col footer-col-3">
+                        <p>&copy; 2023 The Linebender Authors.</p>
+                        <p>
+                            <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
+                                <img alt="Creative Commons License" style="border-width:0"
+                                    src="https://i.creativecommons.org/l/by/4.0/88x31.png" />
+                            </a>
+                            <br />
+                            This website's content is licensed under a
+                            <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
+                                Creative Commons Attribution 4.0 International License
+                            </a>.
+                        </p>
+                        <p>All code used in this website is available under the Apache-2.0 license.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </footer>
+    </body>
+
+</html>
