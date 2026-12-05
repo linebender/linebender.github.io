@@ -286,13 +286,22 @@ table td {
   display: none;
 }
 
-.site-nav .page-link {
+.site-nav .trigger {
+  display: inline;
+}
+
+.site-nav .page-link,
+.site-nav .search-link {
   color: var(--fg-color);
   line-height: 1.5;
 }
 
 .site-nav .page-link:not(:last-child) {
   margin-right: 20px;
+}
+
+.site-nav .search-link {
+  margin-left: 20px;
 }
 
 @media screen and (max-width: 600px) {
@@ -347,6 +356,16 @@ table td {
 
   .site-nav .page-link:not(:last-child) {
     margin-right: 0;
+  }
+
+  .site-nav .search-link {
+    position: absolute;
+    top: 0;
+    right: 44px;
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    margin-left: 0;
   }
 }
 
@@ -782,6 +801,11 @@ table td {
   --pf-mark: var(--fg-color);
   --pf-outline-focus: var(--anchor-color);
 
+  .pf-modal-close {
+    // Pagefind hides this control on wider screens.
+    display: flex !important;
+  }
+
   #suggestion {
     background: transparent;
     border: 0;
@@ -791,4 +815,8 @@ table td {
     padding: 4px 0;
     text-decoration: underline;
   }
+}
+
+pagefind-modal:not(:defined) {
+  display: none;
 }

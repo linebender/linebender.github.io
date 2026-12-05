@@ -9,9 +9,7 @@ function oneEditApart(a, b) {
         (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
 }
 
-if (window.PagefindComponents) {
-    document.querySelector("#search-unavailable").hidden = true;
-    const search = PagefindComponents.getInstanceManager().getInstance();
+function enableSpellingSuggestions(search) {
     const button = document.querySelector("#suggestion");
     let vocabulary;
     let suggestion;
@@ -49,5 +47,53 @@ if (window.PagefindComponents) {
     button.addEventListener("click", () => {
         search.triggerSearch(suggestion);
         document.querySelector("pagefind-input").focus();
+    });
+}
+
+async function loadSearch() {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/pagefind/pagefind-component-ui.css";
+    const stylesheet = new Promise((resolve, reject) => {
+        css.onload = resolve;
+        css.onerror = reject;
+    });
+    document.head.append(css);
+    await Promise.all([stylesheet, import("/pagefind/pagefind-component-ui.js")]);
+    enableSpellingSuggestions(window.PagefindComponents.getInstanceManager().getInstance());
+}
+
+const modal = document.querySelector("pagefind-modal");
+const link = document.querySelector(".search-link");
+
+if (modal && typeof window.HTMLDialogElement?.prototype.showModal === "function") {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.setAttribute("aria-keyshortcuts", "Control+K Meta+K");
+
+    let ready;
+    function openSearch() {
+        ready ??= loadSearch();
+        ready.then(() => modal.open()).catch(() => location.assign(link.href));
+    }
+
+    link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openSearch();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return;
+        if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+        if (event.target instanceof Element &&
+            (event.target.isContentEditable || event.target.closest("input, textarea, select"))) return;
+        event.preventDefault();
+        openSearch();
+    });
+} else if (!modal) {
+    const status = document.querySelector("#search-unavailable");
+    status.textContent = "Loading search…";
+    loadSearch().then(() => { status.hidden = true; }).catch(() => {
+        status.textContent = "The search index is unavailable.";
     });
 }

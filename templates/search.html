@@ -1,18 +1,13 @@
 {% extends "base.html" %}
 
-{% block extra_head %}
-<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
-<script defer src="/pagefind/pagefind-component-ui.js"></script>
-<script defer src="/search.js"></script>
-{% endblock extra_head %}
-
 {% block search_scope %}data-pagefind-ignore="all"{% endblock search_scope %}
+{% block search_dialog %}{% endblock search_dialog %}
 
 {% block content %}
 <h1>{{ page.title }}</h1>
 <div class="site-search">
     <p id="search-unavailable">Search requires JavaScript and a built search index.</p>
-    <pagefind-input></pagefind-input>
+    <pagefind-input placeholder="Search Linebender"></pagefind-input>
     <pagefind-summary></pagefind-summary>
     <div aria-live="polite"><button type="button" id="suggestion" hidden></button></div>
     <pagefind-results show-images="false"></pagefind-results>
