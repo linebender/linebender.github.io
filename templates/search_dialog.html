@@ -1,0 +1,14 @@
+<pagefind-modal class="site-search" reset-on-close>
+    <pagefind-modal-header>
+        <pagefind-input placeholder="Search Linebender"></pagefind-input>
+    </pagefind-modal-header>
+    <pagefind-modal-body>
+        <p id="search-status" role="status" aria-atomic="true"></p>
+        <pagefind-summary role="status" aria-atomic="true"></pagefind-summary>
+        <div aria-live="polite"><button type="button" id="suggestion" hidden></button></div>
+        <pagefind-results show-images="false"></pagefind-results>
+    </pagefind-modal-body>
+    <pagefind-modal-footer>
+        <pagefind-keyboard-hints></pagefind-keyboard-hints>
+    </pagefind-modal-footer>
+</pagefind-modal>

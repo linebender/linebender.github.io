@@ -6,7 +6,7 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Begin Jekyll SEO tag v2.8.0 -->
-        <title>{% if page.title %}{{page.title}} - {{config.title}}{% else %}| {{config.description}}{% endif %}</title>
+        <title>{% block title %}{% if page.title %}{{page.title}} - {{config.title}}{% else %}| {{config.description}}{% endif %}{% endblock title %}</title>
         <meta name="generator" content="Zola v0.17.2">
         <meta property="og:title" content="{% if page.title %}{{page.title}}{% else %}{{config.title}}{% endif %}">
         <meta property="og:locale" content="en_US">
@@ -25,6 +25,7 @@
         <link type="application/atom+xml" rel="alternate" href="/{{feed_filename}}" title="{{config.title}}">
         {% endfor %}
         {% endif %}
+        <script type="module" src="/search.js"></script>
         <!-- mathjax support -->
         <script>
             MathJax = {
@@ -63,16 +64,26 @@
                         <a class="page-link" href="/wiki">Wiki</a>
                         {% endblock navlinks %}
                     </div>
+                    <button type="button" class="search-toggle" data-search-trigger hidden
+                        aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
                 </nav>
                 {% endblock header %}
             </div>
         </header>
-        <main class="page-content" aria-label="Content">
+        <main class="page-content" aria-label="Content" {% block search_scope %}data-pagefind-body{% endblock search_scope %}>
             <div class="wrapper">
+                <p id="search-load-error" role="status"></p>
                 {% block content %}
                 {% endblock content %}
             </div>
         </main>
+        {% include "search_dialog.html" %}
         <footer class="site-footer h-card">
             <div class="wrapper">
                 {% block footer %}
