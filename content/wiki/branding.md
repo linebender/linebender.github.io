@@ -15,6 +15,12 @@ The transparent lockup has dark lettering. The dark theme uses white lettering o
 
 {{ brand_downloads(logo="lockup") }}
 
+## Typeface
+
+The lockup uses Space Grotesk at weight 500 (Medium). The download includes the variable TrueType font and its SIL Open Font License 1.1.
+
+[Download Space Grotesk (ZIP)](/brand/space-grotesk.zip)
+
 ## License and credit
 
 The logomark and lockup are available under either the MIT License or the Apache License, Version 2.0, at your option. [Logo source and font credit](https://github.com/linebender/linebender.github.io/tree/main/crates/logo)
