@@ -162,13 +162,36 @@ fn main() -> Result<()> {
     let logomark = mark(57.73, 32., 192.);
     export(&out, "logomark", 256, 256, &logomark)?;
 
+    export_icons(&out, &logomark)
+}
+
+fn export_icons(out: &Path, logomark: &str) -> Result<()> {
     // The painted curves occupy x=58..198 and y=32..224 in the logomark.
-    let icon = |width, height| {
+    let icon = |width, height, style: &str, backdrop: &str| {
         format!(
-            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='58 32 140 192'><title>Linebender</title>{logomark}</svg>"
+            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='58 32 140 192'><title>Linebender</title>{style}{backdrop}{logomark}</svg>"
         )
     };
-    write_download(&out, "icon", &icon(140, 192))?;
-    fs::write(out.join("favicon.svg"), icon(32, 32))?;
+    write_download(out, "icon", &icon(140, 192, "", ""))?;
+
+    // Both curves run from teal to blue. The taller curve also has a middle stop.
+    let palette = |teal, middle, blue| {
+        format!(
+            "stop[offset='0'] {{ stop-color: {teal} }} stop[offset='.5'] {{ stop-color: {middle} }} stop[offset='1'] {{ stop-color: {blue} }}"
+        )
+    };
+    let light = palette("#27766e", "#276d88", "#395d96");
+    let dark = palette("#89d9ce", "#75c5dc", "#91b8ee");
+    for (name, colors, paper) in [
+        ("icon-light", &light, "#f5f4ee"),
+        ("icon-dark", &dark, "#333"),
+    ] {
+        let style = format!("<style>{colors}</style>");
+        let backdrop = format!("<rect x='58' y='32' width='140' height='192' fill='{paper}'/>");
+        write_download(out, name, &icon(140, 192, &style, &backdrop))?;
+    }
+
+    let style = format!("<style>{light} @media (prefers-color-scheme: dark) {{ {dark} }}</style>");
+    fs::write(out.join("favicon.svg"), icon(32, 32, &style, ""))?;
     Ok(())
 }
