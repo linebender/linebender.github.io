@@ -921,3 +921,39 @@ body > [data-pagefind-announcer] {
   top: 0;
   left: 0;
 }
+
+.brand-downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+  }
+
+  .brand-transparent img {
+    background: repeating-conic-gradient(#efefef 0% 25%, white 0% 50%) 0 0 / 16px 16px;
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  strong {
+    margin-right: auto;
+  }
+}

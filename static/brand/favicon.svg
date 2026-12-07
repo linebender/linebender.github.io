@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='58 32 140 192'><title>Linebender</title><g transform='translate(57.73 32) scale(0.49484536) translate(-58 -6)' stroke='currentColor' fill='none' stroke-width='9.19' stroke-linecap='round' stroke-linejoin='round'><g xmlns="http://www.w3.org/2000/svg" transform="matrix(2.54983,0,0,2.54983,-1441.91,-1527.15)">
+    <defs>
+        <radialGradient id="glacier-tall" cx="28%" cy="25%" r="85%">
+            <stop offset="0" stop-color="#58a89f"/>
+            <stop offset=".5" stop-color="#408eac"/>
+            <stop offset="1" stop-color="#547fb7"/>
+        </radialGradient>
+        <radialGradient id="glacier-lower" cx="28%" cy="25%" r="85%">
+            <stop offset="0" stop-color="#55a4ad"/>
+            <stop offset="1" stop-color="#547ab6"/>
+        </radialGradient>
+    </defs>
+    <g transform="matrix(1.30529,0,0,1.30529,132.37,395.106)">
+        <path stroke="url(#glacier-tall)" d="M354.045,245.55C369.347,242.887 403.461,213.94 404.036,180.962C404.486,155.137 373.713,158.301 371.703,179.109C371.237,183.932 371.406,190.822 372.05,198.675C374.121,223.9 380.687,257.126 392.353,269.933" />
+    </g>
+    <g transform="matrix(1.29148,-0.18936,0.18936,1.29148,228.748,595.491)">
+        <path stroke="url(#glacier-lower)" d="M303.625,77.382C300.392,110.66 300.406,146.024 313.526,158.442C330.816,174.806 351.313,136.686 321.117,126.476C320.74,126.348 337.13,124.325 342.419,118.206" />
+    </g>
+</g>
+</g></svg>

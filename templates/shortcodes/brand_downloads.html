@@ -1,0 +1,13 @@
+<div class="brand-downloads">
+  {% for theme in ["transparent", "light", "dark"] %}
+  {% set asset = "/brand/" ~ logo ~ "-" ~ theme %}
+  <figure class="brand-{{ theme }}">
+    <img src="{{ asset }}.svg" alt="Linebender {{ logo }}, {{ theme }} variant">
+    <figcaption>
+      <strong>{{ theme | capitalize }}</strong>
+      <a href="{{ asset }}.svg" download aria-label="Download {{ theme }} {{ logo }} as SVG">SVG</a>
+      <a href="{{ asset }}.png" download aria-label="Download {{ theme }} {{ logo }} as PNG">PNG</a>
+    </figcaption>
+  </figure>
+  {% endfor %}
+</div>

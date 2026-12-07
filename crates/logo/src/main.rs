@@ -84,21 +84,46 @@ fn mark(x: f32, y: f32, height: f32) -> String {
         height / 388.
     )
 }
-fn export(dir: &Path, name: &str, title: &str, width: u32, height: u32, body: &str) -> Result<()> {
-    let svg = format!(
-        "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='#161511'><title>{title}</title><style>@media (prefers-color-scheme: dark) {{ :root {{ color: #fff }} }}</style><g id='art' fill='currentColor'>{body}</g></svg>"
-    );
-    let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
-    let mut image = tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
-    // The PNG is the paper proof used in the README and PR.
-    image.fill(tiny_skia::Color::from_rgba8(245, 244, 238, 255));
-    resvg::render(
-        &tree,
-        tiny_skia::Transform::from_scale(2., 2.),
-        &mut image.as_mut(),
-    );
-    image.save_png(dir.join(format!("{name}.png")))?;
-    fs::write(dir.join(format!("{name}.svg")), svg)?;
+fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result<()> {
+    let document = |ink: &str, backdrop: &str| {
+        format!(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='{ink}'><title>Linebender</title>{backdrop}<g id='art' fill='currentColor'>{body}</g></svg>"
+        )
+    };
+
+    // Keep the adaptive SVG used by the site header at its original URL.
+    let adaptive = "<style>@media (prefers-color-scheme: dark) { :root { color: #fff } }</style>";
+    fs::write(
+        dir.join(format!("{name}.svg")),
+        document("#161511", adaptive),
+    )?;
+
+    for (variant, ink, paper) in [
+        ("transparent", "#161511", None),
+        ("light", "#161511", Some("#f5f4ee")),
+        ("dark", "#fff", Some("#333")),
+    ] {
+        let backdrop = paper.map_or_else(String::new, |color| {
+            format!("<rect width='{width}' height='{height}' fill='{color}'/>")
+        });
+        let svg = document(ink, &backdrop);
+        let tree = usvg::Tree::from_str(&svg, &usvg::Options::default())?;
+        let mut image =
+            tiny_skia::Pixmap::new(width * 2, height * 2).ok_or("invalid render size")?;
+        resvg::render(
+            &tree,
+            tiny_skia::Transform::from_scale(2., 2.),
+            &mut image.as_mut(),
+        );
+        let stem = dir.join(format!("{name}-{variant}"));
+        fs::write(stem.with_extension("svg"), svg)?;
+        image.save_png(stem.with_extension("png"))?;
+    }
+    // Preserve the original paper PNG URLs.
+    fs::copy(
+        dir.join(format!("{name}-light.png")),
+        dir.join(format!("{name}.png")),
+    )?;
     Ok(())
 }
 fn main() -> Result<()> {
@@ -119,20 +144,14 @@ fn main() -> Result<()> {
         "{}<g transform='translate(100 81)'>{word}</g>",
         mark(24., 20., 80.)
     );
-    export(
-        &out,
-        "lockup",
-        "Linebender",
-        (width + 124.).ceil() as u32,
-        120,
-        &lockup,
-    )?;
-    export(
-        &out,
-        "logomark",
-        "Linebender",
-        256,
-        256,
-        &mark(57.73, 32., 192.),
-    )
+    export(&out, "lockup", (width + 124.).ceil() as u32, 120, &lockup)?;
+    let logomark = mark(57.73, 32., 192.);
+    export(&out, "logomark", 256, 256, &logomark)?;
+
+    // The painted curves occupy x=58..198 and y=32..224 in the logomark.
+    let favicon = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='58 32 140 192'><title>Linebender</title>{logomark}</svg>"
+    );
+    fs::write(out.join("favicon.svg"), favicon)?;
+    Ok(())
 }

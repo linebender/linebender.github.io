@@ -2,7 +2,9 @@
 
 ![Linebender horizontal lockup](../../static/brand/lockup.png)
 
-Run `cargo run --locked -p linebender_logo` from the repository’s `crates` directory to regenerate the logomark and horizontal lockup in `static/brand/`. The SVGs have transparent backgrounds. The favicon and lockup use the Glacier gradient. The header wordmark inherits the theme color, and the full lockup uses the system link color in forced-colors mode. resvg renders each paper preview as a PNG at twice the SVG dimensions.
+Run `cargo run --locked -p linebender_logo` from the repository’s `crates` directory to regenerate the assets in `static/brand/`. The [branding wiki](../../content/wiki/branding.md) offers transparent, light, and dark versions in SVG and PNG. resvg renders each PNG at twice the SVG dimensions.
+
+The favicon fits the Glacier curves to the height of the icon. The header wordmark inherits the theme color, and the full lockup uses the system link color in forced-colors mode.
 
 The mark reuses the community logo’s two curves. Parley shapes “Linebender” in Space Grotesk Medium (weight 500), and Skrifa draws those glyphs at the variation coordinates selected by Parley.
 
