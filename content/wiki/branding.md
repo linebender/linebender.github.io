@@ -19,7 +19,7 @@ The transparent lockup has dark lettering. The dark theme uses white lettering o
 
 The icon crops the Glacier logomark to the edges of its curves, with a transparent background.
 
-<figure>
+<figure class="brand-icon">
   <img src="/brand/icon.svg" width="35" height="48" alt="Linebender icon">
   <figcaption><a href="/brand/icon.svg" download>Download SVG</a> · <a href="/brand/icon.png" download>Download PNG</a></figcaption>
 </figure>
