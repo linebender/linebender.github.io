@@ -89,6 +89,9 @@ fn write_download(dir: &Path, name: &str, svg: &str) -> Result<()> {
     let size = tree.size().to_int_size();
     let mut image =
         tiny_skia::Pixmap::new(size.width() * 2, size.height() * 2).ok_or("invalid render size")?;
+    if matches!(name, "lockup" | "logomark") {
+        image.fill(tiny_skia::Color::from_rgba8(245, 244, 238, 255));
+    }
     resvg::render(
         &tree,
         tiny_skia::Transform::from_scale(2., 2.),
@@ -106,7 +109,7 @@ fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result
         )
     };
 
-    // Keep the adaptive SVG used by the site header at its original URL.
+    // Keep the adaptive SVG available at its original URL.
     let adaptive = "<style>@media (prefers-color-scheme: dark) { :root { color: #fff } }</style>";
     write_download(dir, name, &document("#161511", adaptive))?;
 

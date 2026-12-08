@@ -42,9 +42,10 @@
             <div class="wrapper">
                 {% block header %}
                 <a class="site-title" rel="author" href="/" aria-label="{{config.title}}">
-                    <svg width="187" height="48" viewBox="0 0 467 120" aria-hidden="true">
-                        <use href="/brand/lockup.svg#art"></use>
-                    </svg>
+                    <picture>
+                        <source media="(prefers-color-scheme: dark)" srcset="/brand/lockup-dark.svg">
+                        <img src="/brand/lockup-light.svg" width="187" height="48" alt="">
+                    </picture>
                 </a>
                 <nav class="site-nav">
                     <input type="checkbox" id="nav-trigger" class="nav-trigger">
