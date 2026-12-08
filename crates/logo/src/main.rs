@@ -100,9 +100,9 @@ fn write_download(dir: &Path, name: &str, svg: &str) -> Result<()> {
 }
 
 fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result<()> {
-    let document = |ink: &str, backdrop: &str| {
+    let document = |ink: &str, style: &str| {
         format!(
-            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='{ink}'><title>Linebender</title>{backdrop}<g id='art' fill='currentColor'>{body}</g></svg>"
+            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='0 0 {width} {height}' color='{ink}'><title>Linebender</title>{style}<g id='art' fill='currentColor'>{body}</g></svg>"
         )
     };
 
@@ -113,27 +113,17 @@ fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result
         document("#161511", adaptive),
     )?;
 
-    for (variant, ink, paper) in [
-        ("transparent", "#161511", None),
-        ("light", "#161511", Some("#f5f4ee")),
-        ("dark", "#fff", Some("#333")),
-    ] {
-        let backdrop = paper.map_or_else(String::new, |color| {
-            format!("<rect width='{width}' height='{height}' fill='{color}'/>")
-        });
-        let svg = document(ink, &backdrop);
-        write_download(dir, &format!("{name}-{variant}"), &svg)?;
-    }
-    // Override the two curves' gradient strokes with the wordmark ink.
     let monochrome = "<style>#art path[stroke] { stroke: currentColor }</style>";
-    for (variant, ink) in [("black", "#000"), ("white", "#fff")] {
-        write_download(
-            dir,
-            &format!("{name}-{variant}"),
-            &document(ink, monochrome),
-        )?;
+    for (variant, ink, style) in [
+        ("transparent", "#161511", ""),
+        ("light", "#161511", ""),
+        ("dark", "#fff", ""),
+        ("black", "#000", monochrome),
+        ("white", "#fff", monochrome),
+    ] {
+        write_download(dir, &format!("{name}-{variant}"), &document(ink, style))?;
     }
-    // Preserve the original paper PNG URLs.
+    // Preserve the original PNG URLs.
     fs::copy(
         dir.join(format!("{name}-light.png")),
         dir.join(format!("{name}.png")),

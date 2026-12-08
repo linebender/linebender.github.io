@@ -3,7 +3,7 @@ title = "Branding"
 description = "Download the Linebender logomark and horizontal lockup in SVG and PNG."
 +++
 
-The logomark is the pair of Glacier blue and teal curves. The horizontal lockup pairs it with the Linebender name in Space Grotesk Medium. The monochrome downloads have transparent backgrounds. Use black on light surfaces and white on dark surfaces.
+The logomark is the pair of Glacier blue and teal curves. The horizontal lockup pairs it with the Linebender name in Space Grotesk Medium. Every SVG and PNG has a transparent background. Use black on light surfaces and white on dark surfaces.
 
 ## Logomark
 
@@ -11,13 +11,13 @@ The logomark is the pair of Glacier blue and teal curves. The horizontal lockup 
 
 ## Horizontal lockup
 
-The transparent lockup has dark lettering. The dark theme uses white lettering on charcoal.
+The Glacier lockup uses dark lettering for light surfaces and white lettering for dark surfaces.
 
 {{ brand_downloads(logo="lockup") }}
 
 ## Icon
 
-All three icons have transparent backgrounds and fit the curves without padding. Choose the original Glacier gradient, solid black, or solid white. The site favicon uses black in light mode and white in dark mode.
+The icon fits the curves without padding. Choose the original Glacier gradient, solid black, or solid white. The site favicon uses black in light mode and white in dark mode.
 
 {{ brand_downloads(logo="icon") }}
 
