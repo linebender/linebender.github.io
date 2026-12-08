@@ -17,7 +17,7 @@ The transparent lockup has dark lettering. The dark theme uses white lettering o
 
 ## Icon
 
-The icon fits the Glacier curves without padding. The transparent version uses the original gradient. The light and dark versions pair deeper colors with paper and brighter colors with charcoal. The site favicon switches between these palettes with your browser’s color scheme.
+All three icons have transparent backgrounds and fit the curves without padding. Choose the original Glacier gradient, solid black, or solid white. The site favicon uses black in light mode and white in dark mode.
 
 {{ brand_downloads(logo="icon") }}
 

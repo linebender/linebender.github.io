@@ -167,31 +167,19 @@ fn main() -> Result<()> {
 
 fn export_icons(out: &Path, logomark: &str) -> Result<()> {
     // The painted curves occupy x=58..198 and y=32..224 in the logomark.
-    let icon = |width, height, style: &str, backdrop: &str| {
+    let icon = |width, height, style: &str| {
         format!(
-            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='58 32 140 192'><title>Linebender</title>{style}{backdrop}{logomark}</svg>"
+            "<svg xmlns='http://www.w3.org/2000/svg' width='{width}' height='{height}' viewBox='58 32 140 192'><title>Linebender</title>{style}{logomark}</svg>"
         )
     };
-    write_download(out, "icon", &icon(140, 192, "", ""))?;
+    write_download(out, "icon", &icon(140, 192, ""))?;
 
-    // Both curves run from teal to blue. The taller curve also has a middle stop.
-    let palette = |teal, middle, blue| {
-        format!(
-            "stop[offset='0'] {{ stop-color: {teal} }} stop[offset='.5'] {{ stop-color: {middle} }} stop[offset='1'] {{ stop-color: {blue} }}"
-        )
-    };
-    let light = palette("#27766e", "#276d88", "#395d96");
-    let dark = palette("#89d9ce", "#75c5dc", "#91b8ee");
-    for (name, colors, paper) in [
-        ("icon-light", &light, "#f5f4ee"),
-        ("icon-dark", &dark, "#333"),
-    ] {
-        let style = format!("<style>{colors}</style>");
-        let backdrop = format!("<rect x='58' y='32' width='140' height='192' fill='{paper}'/>");
-        write_download(out, name, &icon(140, 192, &style, &backdrop))?;
+    let black = "path { stroke: #000 }";
+    let white = "path { stroke: #fff }";
+    for (name, ink) in [("icon-black", black), ("icon-white", white)] {
+        write_download(out, name, &icon(140, 192, &format!("<style>{ink}</style>")))?;
     }
-
-    let style = format!("<style>{light} @media (prefers-color-scheme: dark) {{ {dark} }}</style>");
-    fs::write(out.join("favicon.svg"), icon(32, 32, &style, ""))?;
+    let style = format!("<style>{black} @media (prefers-color-scheme: dark) {{ {white} }}</style>");
+    fs::write(out.join("favicon.svg"), icon(32, 32, &style))?;
     Ok(())
 }
