@@ -933,13 +933,15 @@ body > [data-pagefind-announcer] {
   }
 
   img {
-    display: block;
     width: 100%;
-    height: auto;
     box-sizing: border-box;
     background: repeating-conic-gradient(var(--check-color, #efefef) 0% 25%, var(--surface-color, white) 0% 50%) 0 0 / 16px 16px;
     border: 1px solid var(--border-color);
     border-radius: 4px;
+  }
+
+  .brand-default img {
+    color-scheme: light;
   }
 
   .brand-dark,

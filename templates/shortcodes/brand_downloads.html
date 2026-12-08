@@ -1,17 +1,15 @@
 <div class="brand-downloads">
-  {% set themes = ["transparent", "light", "dark", "black", "white"] %}
-  {% if logo != "lockup" %}{% set themes = ["glacier", "black", "white"] %}{% endif %}
+  {% set themes = ["default", "light", "dark", "black", "white"] %}
+  {% if logo != "lockup" %}{% set themes = ["default", "black", "white"] %}{% endif %}
   {% for theme in themes %}
-  {% set asset = "/brand/" ~ logo ~ "-" ~ theme %}
-  {% if theme == "glacier" %}{% set asset = "/brand/" ~ logo %}{% endif %}
-  {% set label = theme %}
-  {% if theme == "glacier" or theme == "transparent" %}{% set label = "default" %}{% endif %}
+  {% set asset = "/brand/" ~ logo %}
+  {% if theme != "default" %}{% set asset = asset ~ "-" ~ theme %}{% endif %}
   <figure class="brand-{{ theme }}">
-    <img src="{{ asset }}.svg" alt="Linebender {{ logo }}, {{ label }} variant">
+    <img src="{{ asset }}.svg" alt="Linebender {{ logo }}, {{ theme }} variant">
     <figcaption>
-      <strong>{{ label | capitalize }}</strong>
-      <a href="{{ asset }}.svg" download aria-label="Download {{ label }} {{ logo }} as SVG">SVG</a>
-      <a href="{{ asset }}.png" download aria-label="Download {{ label }} {{ logo }} as PNG">PNG</a>
+      <strong>{{ theme | capitalize }}</strong>
+      <a href="{{ asset }}.svg" download aria-label="Download {{ theme }} {{ logo }} as SVG">SVG</a>
+      <a href="{{ asset }}.png" download aria-label="Download {{ theme }} {{ logo }} as PNG">PNG</a>
     </figcaption>
   </figure>
   {% endfor %}

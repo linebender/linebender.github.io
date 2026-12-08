@@ -111,11 +111,7 @@ fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result
     write_download(dir, name, &document("#161511", adaptive))?;
 
     if name == "lockup" {
-        for (variant, ink) in [
-            ("transparent", "#161511"),
-            ("light", "#161511"),
-            ("dark", "#fff"),
-        ] {
+        for (variant, ink) in [("light", "#161511"), ("dark", "#fff")] {
             write_download(dir, &format!("{name}-{variant}"), &document(ink, ""))?;
         }
     }
