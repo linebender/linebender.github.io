@@ -108,26 +108,21 @@ fn export(dir: &Path, name: &str, width: u32, height: u32, body: &str) -> Result
 
     // Keep the adaptive SVG used by the site header at its original URL.
     let adaptive = "<style>@media (prefers-color-scheme: dark) { :root { color: #fff } }</style>";
-    fs::write(
-        dir.join(format!("{name}.svg")),
-        document("#161511", adaptive),
-    )?;
+    write_download(dir, name, &document("#161511", adaptive))?;
 
+    if name == "lockup" {
+        for (variant, ink) in [
+            ("transparent", "#161511"),
+            ("light", "#161511"),
+            ("dark", "#fff"),
+        ] {
+            write_download(dir, &format!("{name}-{variant}"), &document(ink, ""))?;
+        }
+    }
     let monochrome = "<style>#art path[stroke] { stroke: currentColor }</style>";
-    for (variant, ink, style) in [
-        ("transparent", "#161511", ""),
-        ("light", "#161511", ""),
-        ("dark", "#fff", ""),
-        ("black", "#000", monochrome),
-        ("white", "#fff", monochrome),
-    ] {
+    for (variant, ink, style) in [("black", "#000", monochrome), ("white", "#fff", monochrome)] {
         write_download(dir, &format!("{name}-{variant}"), &document(ink, style))?;
     }
-    // Preserve the original PNG URLs.
-    fs::copy(
-        dir.join(format!("{name}-light.png")),
-        dir.join(format!("{name}.png")),
-    )?;
     Ok(())
 }
 fn main() -> Result<()> {

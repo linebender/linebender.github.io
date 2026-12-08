@@ -1,9 +1,9 @@
 <div class="brand-downloads">
   {% set themes = ["transparent", "light", "dark", "black", "white"] %}
-  {% if logo == "icon" %}{% set themes = ["glacier", "black", "white"] %}{% endif %}
+  {% if logo != "lockup" %}{% set themes = ["glacier", "black", "white"] %}{% endif %}
   {% for theme in themes %}
   {% set asset = "/brand/" ~ logo ~ "-" ~ theme %}
-  {% if logo == "icon" and theme == "glacier" %}{% set asset = "/brand/icon" %}{% endif %}
+  {% if theme == "glacier" %}{% set asset = "/brand/" ~ logo %}{% endif %}
   <figure class="brand-{{ theme }}">
     <img src="{{ asset }}.svg" alt="Linebender {{ logo }}, {{ theme }} variant">
     <figcaption>
