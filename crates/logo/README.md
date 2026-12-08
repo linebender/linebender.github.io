@@ -2,7 +2,7 @@
 
 ![Linebender horizontal lockup](../../static/brand/lockup.png)
 
-Run `cargo run --locked -p linebender_logo` from `crates/` to regenerate the [branding downloads](../../content/wiki/branding.md) and favicon in `static/brand/`. PNGs are rendered at twice the SVG dimensions.
+Run `cargo run --locked -p linebender_logo` from `crates/` to regenerate the [branding downloads](../../content/wiki/branding.md) and favicon in `static/brand/`. Each PNG is twice the size of its SVG in both dimensions.
 
 The mark reuses the community logo’s two curves. Parley shapes “Linebender” in Space Grotesk Medium (weight 500), and Skrifa draws those glyphs at the variation coordinates selected by Parley.
 

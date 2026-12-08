@@ -3,7 +3,7 @@ title = "Branding"
 description = "Download Linebender logos and the Space Grotesk typeface."
 +++
 
-All logos are available as transparent SVGs and PNGs.
+Download the logos as transparent SVG or PNG files.
 
 ## Logomark
 
