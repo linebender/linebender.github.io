@@ -3,7 +3,7 @@ title = "Branding"
 description = "Download Linebender logos and the Space Grotesk typeface."
 +++
 
-The default [logo.png](/brand/logo.png) and [lockup.png](/brand/lockup.png) have a paper-colored background. The SVGs and other PNG variants have transparent backgrounds.
+The default [logomark.png](/brand/logomark.png) and [lockup.png](/brand/lockup.png) have a paper-colored background. The SVGs and other PNG variants have transparent backgrounds.
 
 ## Logomark
 

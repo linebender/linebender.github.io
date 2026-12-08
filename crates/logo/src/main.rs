@@ -146,7 +146,6 @@ fn main() -> Result<()> {
     let logomark = mark(57.73, 32., 192.);
     export(&out, "logomark", 256, 256, &logomark)?;
 
-    fs::copy(out.join("logomark.png"), out.join("logo.png"))?;
     export_icons(&out, &logomark)
 }
 
