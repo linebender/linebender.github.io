@@ -1,0 +1,16 @@
+<div class="brand-downloads">
+  {% set themes = ["default", "light", "dark", "black", "white"] %}
+  {% if logo != "lockup" %}{% set themes = ["default", "black", "white"] %}{% endif %}
+  {% for theme in themes %}
+  {% set asset = "/brand/" ~ logo %}
+  {% if theme != "default" %}{% set asset = asset ~ "-" ~ theme %}{% endif %}
+  <figure class="brand-{{ theme }}">
+    <img src="{{ asset }}.svg" alt="Linebender {{ logo }}, {{ theme }} variant">
+    <figcaption>
+      <strong>{{ theme | capitalize }}</strong>
+      <a href="{{ asset }}.svg" download aria-label="Download {{ theme }} {{ logo }} as SVG">SVG</a>
+      <a href="{{ asset }}.png" download aria-label="Download {{ theme }} {{ logo }} as PNG">PNG</a>
+    </figcaption>
+  </figure>
+  {% endfor %}
+</div>
