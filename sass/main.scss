@@ -263,13 +263,13 @@ table td {
   float: left;
 }
 
-.site-title,
-.site-title:visited {
-  color: var(--header-color);
+.site-title img {
+  display: block;
+  margin: 0;
 }
 
 @media (forced-colors: active) {
-  .site-title svg {
+  .site-title picture {
     display: none;
   }
 
