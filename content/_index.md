@@ -52,7 +52,8 @@ Below is a list of the main Linebender projects, and a short description of each
    Provides a set of shared types for concepts that are important for drawing/stroking paths, but excluding the path geometry itself (which can be found in [`kurbo`][kurbo]).
    It includes types for brush styles (including gradient) and color.
 
- - [`parley`][parley] - Rich text layout, backed by [`swash`][swash].
+ - [`parley_engine`][parley_engine] - Low-level text layout, backed by [`harfrust`][harfrust].
+ - [`parley`][parley] - Rich text layout, backed by `parley_engine`.
  - [`fontique`][fontique] - Font enumeration and fallback.
  - [`velato`][velato] - Convert Lottie animations to Vello scenes for rendering.
  - [`vello_svg`][vello_svg] - Convert SVG documents to Vello scenes for rendering.
@@ -144,7 +145,7 @@ Below is a list of the main Linebender projects, and a short description of each
 [kompari]: https://github.com/linebender/kompari
 [parley]: https://github.com/linebender/parley
 [fontique]: https://github.com/linebender/parley/tree/main/fontique
-[swash]: https://github.com/dfrg/swash
+[harfrust]: https://github.com/harfbuzz/harfrust
 [norad]: https://github.com/linebender/norad
 [peniko]: https://github.com/linebender/peniko
 [druid-widget-nursery]: https://github.com/linebender/druid-widget-nursery
