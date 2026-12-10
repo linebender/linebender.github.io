@@ -143,6 +143,7 @@ Below is a list of the main Linebender projects, and a short description of each
 [bevy_vello]: https://github.com/linebender/bevy_vello
 [interpoli]: https://github.com/linebender/interpoli
 [kompari]: https://github.com/linebender/kompari
+[parley_engine]: https://github.com/linebender/parley/tree/main/parley_engine
 [parley]: https://github.com/linebender/parley
 [fontique]: https://github.com/linebender/parley/tree/main/fontique
 [harfrust]: https://github.com/harfbuzz/harfrust
