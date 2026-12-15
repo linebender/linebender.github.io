@@ -32,7 +32,7 @@ The [`kernel!` macro](https://docs.rs/fearless_simd/latest/fearless_simd/macro.k
 
 With it being such a critical part of the design, we were very conservative with what kind of inputs the macro accepts. It was implemented as a declarative macro to ease auditing it and lower build times, and allowed defining only functions without any lifetimes or generic parameters (other than `impl Trait`).
 
-However, [Orson Peters](https://github.com/orlp) [extended the macro](https://github.com/linebender/fearless_simd/pull/436) to support liftimes and const generic arguments, and managed to convince us that his changes are sound.
+However, [Orson Peters](https://github.com/orlp) [extended the macro](https://github.com/linebender/fearless_simd/pull/436) to support lifetimes and const generic arguments, and managed to convince us that his changes are sound.
 
 This is likely the macro's final form, because it covers everything you might reasonably want in a compute kernel that calls platform intrinsics, and we want to keep the audit surface small and simple.
 
