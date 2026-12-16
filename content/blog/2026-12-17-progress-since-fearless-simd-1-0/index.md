@@ -5,7 +5,7 @@ authors = ["Shnatsel"]
 
 [`fearless_simd`](https://crates.io/crates/fearless_simd) is a crate for all things SIMD: portable SIMD abstractions, function multi-versioning to take advantage of the latest CPUs, and safe access to platform intrinsics for low-level control.
 
-The crate has gained rapid adoption after v1.0. We have 5x more direct dependents and 2.5x indirect dependents than we did the day v1.0 shipped! Much of the work done since then is driven by the needs of the new users of the crate, and in many cases was contributed by them!
+The crate has gained rapid adoption after v1.0. We now have 150 direct dependents and 2700 total dependents, compared to just 30 direct dependents prior to v1.0! Much of the work done since then is driven by the needs of the new users of the crate, and in many cases was contributed by them!
 
 So let's take a look at what has changed between v1.0 and the current v1.3.
 
