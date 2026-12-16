@@ -46,7 +46,7 @@ All the obvious ways to improve compile time have already been taken prior to re
 
 One trick that saves us a lot of build time is that most of our code is generic, and does not emit any LLVM IR until it is actually used. But we can't really push it much further.
 
-We also kept `fearless_simd_macros` as a separate crate with no dependency edge to `fearless_simd`, so Cargo can compile its `syn` dependency in parallel with `fearless_simd`. Of course, if you don't use the `fearless_simd_macros` crate you don't pay for `syn` at all, but we want the most ergonomic option to also compile quickly.
+We also kept the `#[simd]` convenience macro in a separate crate `fearless_simd_macros` with no dependency edge to `fearless_simd`, so Cargo can compile its `syn` dependency in parallel with `fearless_simd`. Of course, if you don't use the `#[simd]` macro you don't pay for `syn` at all, but we want the most ergonomic option to also compile quickly.
 
 The vast majority of the time is now spent in two places:
 
