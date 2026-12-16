@@ -15,7 +15,7 @@ So let's take a look at what has changed between v1.0 and the current v1.3.
 - **Float classification:** `is_nan`, `is_infinite`, `is_finite`, `is_subnormal`, `is_normal`, `is_sign_positive`, `is_sign_negative`
 - **Rounding operations on floats** with behavior identical to scalar rounding are now supported. It is faster than the scalar version, but slower than `round_ties_even` which is natively implemented in SIMD hardware.
 - **Widening operations** on integers were added: addition, multiplication, pairwise addition, and [pairwise dot product](https://docs.rs/fearless_simd/latest/fearless_simd/trait.SimdIntWiden.html#tymethod.pairwise_dot_product). These operations work in generic contexts too.
-- **Unsigned absolute value** which can never overflow is now supported. It required some API additions to make it usable in generic contexts, and also led to generic safe transmutes between signed and unsigned integers becoming usable in generic code.
+- **Unsigned absolute value** which can never overflow is now supported. It required some API additions to make it usable in generic contexts. As a bonus, you can now generically reinterpret signed values as unsigned (and vice versa).
 - Many minor additions for drop-in compatibility with `std::simd`: `swap_bytes`, `reverse_bits`, `to_degrees`, `to_radians`, `recip`, `to_bits`/`from_bits`, `clamp`
 
 ## Performance improvements
