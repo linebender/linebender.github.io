@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Begin Jekyll SEO tag v2.8.0 -->
+        <title>Progress on Fearless SIMD since v1.0 - Linebender</title>
+        <meta name="generator" content="Zola v0.17.2">
+        <meta property="og:title" content="Progress on Fearless SIMD since v1.0">
+        <meta property="og:locale" content="en_US">
+        <meta name="description" content="Progress on Fearless SIMD since v1.0">
+        <meta property="og:description"
+            content="Progress on Fearless SIMD since v1.0">
+        <meta property="og:site_name" content="Linebender">
+        <meta property="og:type" content="website">
+        <meta name="twitter:card" content="summary">
+        <meta property="twitter:title" content="Progress on Fearless SIMD since v1.0">
+        <!-- End Jekyll SEO tag -->
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/favicon.svg">
+        <link rel="stylesheet" href="/main.css">
+        
+        
+        <link type="application/atom+xml" rel="alternate" href="/atom.xml" title="Linebender">
+        
+        
+        <script type="module" src="/search.js"></script>
+        <!-- mathjax support -->
+        <script>
+            MathJax = {
+                tex: {
+                    inlineMath: [['$', '$']]
+                }
+            };
+        </script>
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </head>
+
+    <body cz-shortcut-listen="true">
+        <header class="site-header" role="banner">
+            <div class="wrapper">
+                
+                <a class="site-title" rel="author" href="/" aria-label="Linebender">
+                    <picture>
+                        <source media="(prefers-color-scheme: dark)" srcset="/brand/lockup-dark.svg">
+                        <img src="/brand/lockup-light.svg" width="187" height="48" alt="">
+                    </picture>
+                </a>
+                <nav class="site-nav">
+                    <input type="checkbox" id="nav-trigger" class="nav-trigger">
+                    <label for="nav-trigger" role="none">
+                        <span class="menu-icon">
+                            <svg viewBox="0 0 18 15" width="18px" height="15px">
+                                <path
+                                    d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z">
+                                </path>
+                            </svg>
+                        </span>
+                    </label>
+                    <div class="trigger">
+                        
+                        <a class="page-link" href="/about">About</a>
+                        <a class="page-link" href="/blog">Blog</a>
+                        <a class="page-link" href="/wiki">Wiki</a>
+                        
+                    </div>
+                    <button type="button" class="search-toggle" data-search-trigger hidden
+                        aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Search">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="6.5"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                    </button>
+                </nav>
+                
+            </div>
+        </header>
+        <main class="page-content" aria-label="Content" data-pagefind-body>
+            <div class="wrapper">
+                <p id="search-load-error" role="status"></p>
+                
+<h1>Progress on Fearless SIMD since v1.0</h1>
+<h3>Shnatsel, December 17, 2026</h3>
+<p><a href="https://crates.io/crates/fearless_simd"><code>fearless_simd</code></a> is a crate for all things SIMD: portable SIMD abstractions, function multi-versioning to take advantage of the latest CPUs, and safe access to platform intrinsics for low-level control.</p>
+<p>The crate has gained rapid adoption after v1.0. We now have 150 direct dependents and 2700 total dependents, compared to just 30 direct dependents prior to v1.0! Much of the work done since then is driven by the needs of the new users of the crate, and in many cases was contributed by them!</p>
+<p>So let's take a look at what has changed between v1.0 and the current v1.3.</p>
+<h2 id="more-portable-operations">More portable operations</h2>
+<ul>
+<li><strong>Masks</strong> have much better-rounded API, with more operations supported on them. v1.0 shipped a rather barebones set, following the refactor to support AVX-512 with its compact mask representation, but that is now corrected.</li>
+<li><strong>Float classification:</strong> <code>is_nan</code>, <code>is_infinite</code>, <code>is_finite</code>, <code>is_subnormal</code>, <code>is_normal</code>, <code>is_sign_positive</code>, <code>is_sign_negative</code></li>
+<li><strong>Rounding operations on floats</strong> with behavior identical to scalar rounding are now supported. It is faster than the scalar version, but slower than <code>round_ties_even</code> which is natively implemented in SIMD hardware.</li>
+<li><strong>Widening operations</strong> on integers were added: addition, multiplication, pairwise addition, and <a href="https://docs.rs/fearless_simd/latest/fearless_simd/trait.SimdIntWiden.html#tymethod.pairwise_dot_product">pairwise dot product</a>. These operations work in generic contexts too.</li>
+<li><strong>Unsigned absolute value</strong> which can never overflow is now supported. It required some API additions to make it usable in generic contexts. As a bonus, you can now generically reinterpret signed values as unsigned (and vice versa).</li>
+<li>Many minor additions for drop-in compatibility with <code>std::simd</code>: <code>swap_bytes</code>, <code>reverse_bits</code>, <code>to_degrees</code>, <code>to_radians</code>, <code>recip</code>, <code>to_bits</code>/<code>from_bits</code>, <code>clamp</code></li>
+</ul>
+<h2 id="performance-improvements">Performance improvements</h2>
+<ul>
+<li><strong>Accurate fused multiply-add</strong> is now fast on SSE2 and WASM, not just SSE4.2 (<a href="https://github.com/linebender/fearless_simd/pull/394">#394</a>). This is a continuation of the work that <a href="https://shnatsel.github.io/implementing-fma-finding-bugs-in-std/">found bugs in Rust standard library and musl libc</a>.</li>
+<li><strong>512-bit wide swizzles</strong> are now vectorized on 128-bit targets (<a href="https://github.com/linebender/fearless_simd/pull/392">#392</a>). <a href="https://shnatsel.github.io/improving-std-simd-swizzle-dyn/">The original optimization work</a> which we've also contributed to <code>std::simd</code> omitted them, but benchmarks showed that 16 vector shuffle instructions are still significantly faster than 64 scalar instructions.</li>
+<li><strong>64-bit integers</strong> on x86 without AVX-512 are now faster for many operations that aren't directly implemented in hardware (<a href="https://github.com/linebender/fearless_simd/pull/407">#407</a>)</li>
+<li><code>trunc</code>, <code>floor</code>, <code>ceil</code> and <code>round_ties_even</code> now use explicit SIMD implementations on SSE2 (<a href="https://github.com/linebender/fearless_simd/pull/430">#430</a>, <a href="https://github.com/linebender/fearless_simd/pull/432">#432</a>). These same methods on <code>f32</code> and <code>f64</code> also turned out to be extremely slow in the Rust standard library on x86, even on recent CPUs. <a href="https://github.com/RunDevelopment">Michael Schmidt</a> who spearheaded this work also <a href="https://github.com/llvm/llvm-project/issues/226465">reported this to LLVM</a>. <a href="https://github.com/llvm/llvm-project/pull/226513">A PR to improve these functions in LLVM</a> was filed promptly by an LLVM contributor, but it is still open.</li>
+<li>A smattering of other optimizations, see <a href="https://github.com/linebender/fearless_simd/blob/main/CHANGELOG.md">the full changelog</a> for more details.</li>
+</ul>
+<h2 id="a-more-powerful-kernel-macro">A more powerful kernel! macro</h2>
+<p>The <a href="https://docs.rs/fearless_simd/latest/fearless_simd/macro.kernel.html"><code>kernel!</code> macro</a> allows calling platform intrinsics safely. It underpins all of Fearless SIMD internally, and also exported publicly so you could call an intrinsic that Fearless SIMD doesn't provide a portable wrapper for. It's also <a href="https://shnatsel.github.io/safe-simd-in-rust-even-on-the-inside/">the reason Fearless SIMD has orders of magnitude less <code>unsafe</code> code</a> than other similar crates.</p>
+<p>With it being such a critical part of the design, we were very conservative with what kind of inputs the macro accepts. It was implemented as a declarative macro to ease auditing it and lower build times, and allowed defining only functions without any lifetimes or generic parameters (other than <code>impl Trait</code>).</p>
+<p>However, <a href="https://github.com/orlp">Orson Peters</a> <a href="https://github.com/linebender/fearless_simd/pull/436">extended the macro</a> to support lifetimes and const generic arguments, and managed to convince us that his changes are sound.</p>
+<p>This is likely the macro's final form, because it covers everything you might reasonably want in a compute kernel that calls platform intrinsics, and we want to keep the audit surface small and simple.</p>
+<h2 id="build-times">Build times</h2>
+<p>Due to the foundational nature of Fearless SIMD, compile time remains a priority. A lot of crates are depending on it, many of them transitively, and it is important to keep the build times in check.</p>
+<p>With more functionality added since v1.0, the from-scratch build times have increased. These are mostly expected small increases due to the added code. The one outlier are the compress/expand operations: their complex emulation for non-AVX-512 targets increasing debug mode build times by 10%. In retrospect they should have been put behind a non-default Cargo feature, but it is too late now that they have shipped on a stable release. This is a price we pay for stability.</p>
+<p>All the obvious ways to improve compile time have already been taken prior to releasing v1.0.</p>
+<p>One trick that saves us a lot of build time is that most of our code is generic, and does not emit any LLVM IR until it is actually used. But we can't really push it much further.</p>
+<p>We also kept the <code>#[simd]</code> convenience macro in a separate crate <code>fearless_simd_macros</code> with no dependency edge to <code>fearless_simd</code>, so Cargo can compile its <code>syn</code> dependency in parallel with <code>fearless_simd</code>. Of course, if you don't use the <code>#[simd]</code> macro you don't pay for <code>syn</code> at all, but we want the most ergonomic option to also compile quickly.</p>
+<p>The vast majority of the time is now spent in two places:</p>
+<ol>
+<li>Compiler frontend: type-checking and borrow-checking</li>
+<li>Emitting and processing debug information (in debug builds only)</li>
+</ol>
+<p>To pay less for debug information, you can use a faster linker such as <a href="https://github.com/rui314/mold">mold</a> or <a href="https://github.com/wild-linker/wild">wild</a> for debug builds, or <a href="https://kobzol.github.io/rust/rustc/2025/05/20/disable-debuginfo-to-improve-rust-compile-times.html">configure the compiler to emit less debug info</a>.</p>
+<p>As for the compiler frontend, even aggressive removal of code that risks runtime regressions only improves build times by about 5%. The only impactful thing left to do is parallelizing the processing this code. Fortunately for us, the Rust parallel frontend <a href="https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/">that just got enabled on nightly</a> accomplishes exactly that! With 8 frontend threads (<code>--jobs-frontend=8</code>) it cuts the clean build time of <code>fearless_simd</code> in half. There are <a href="https://technop.org/blog/tpde/">more performance improvements coming for the parallel frontend</a>, so we expect this bottleneck to diminish further in the future.</p>
+
+
+            </div>
+        </main>
+        <pagefind-modal class="site-search" reset-on-close>
+    <pagefind-modal-header>
+        <pagefind-input placeholder="Search Linebender"></pagefind-input>
+    </pagefind-modal-header>
+    <pagefind-modal-body>
+        <p id="search-status" role="status" aria-atomic="true"></p>
+        <pagefind-summary role="status" aria-atomic="true"></pagefind-summary>
+        <div aria-live="polite"><button type="button" id="suggestion" hidden></button></div>
+        <pagefind-results show-images="false"></pagefind-results>
+    </pagefind-modal-body>
+    <pagefind-modal-footer>
+        <pagefind-keyboard-hints></pagefind-keyboard-hints>
+    </pagefind-modal-footer>
+</pagefind-modal>
+
+        <footer class="site-footer h-card">
+            <div class="wrapper">
+                
+                <h2 class="footer-heading">Linebender</h2>
+                <div class="footer-col-wrapper">
+                    <div class="footer-col footer-col-1">
+                        <ul class="contact-list">
+                            <li class="p-name">Linebender</li>
+                            <li>Reach us on <a href="https://xi.zulipchat.com/">Zulip</a> or join
+                                <a href="https://linebender.org/wiki/office-hours/">office hours</a>.
+                                For private matters, <a href="https://linebender.org/about/#contact-linebender-owners">reach an owner</a>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col footer-col-2">
+                        <ul class="social-media-list">
+                            <li><a href="https://github.com/linebender">
+                                <svg class="svg-icon" role="none">
+                                    <use xlink:href="/minima-social-icons.svg#github"></use>
+                                </svg>
+                                <span class="username">linebender</span>
+                            </a></li>
+                            <li><a href="https://xi.zulipchat.com/" aria-label="xi on Zulip">
+                                <svg class="svg-icon" aria-hidden="true">
+                                    <use xlink:href="/minima-social-icons.svg#zulip"></use>
+                                </svg>
+                                <span class="username">xi</span>
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col footer-col-3">
+                        <p>&copy; 2023 The Linebender Authors.</p>
+                        <p>
+                            <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
+                                <img alt="Creative Commons License" style="border-width:0"
+                                    src="https://i.creativecommons.org/l/by/4.0/88x31.png" />
+                            </a>
+                            <br />
+                            This website's content is licensed under a
+                            <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">
+                                Creative Commons Attribution 4.0 International License
+                            </a>.
+                        </p>
+                        <p>All code used in this website is available under the Apache-2.0 license.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </footer>
+    </body>
+
+</html>
